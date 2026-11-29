@@ -57,6 +57,10 @@ jobs:
           pw = os.environ.get("SUPABASE_DB_PASSWORD", "")
           raw = os.environ.get("SUPABASE_DB_URL", "")
           ref, host = os.environ["PROJECT_REF"], os.environ["POOLER_HOST"]
+          if not pw and raw.strip() and "://" not in raw and not any(c.isspace() for c in raw.strip()):
+              # SUPABASE_DB_URL'ga satr o‘rniga faqat parol qo‘yilgan bo‘lsa
+              pw = raw
+              print("SUPABASE_DB_URL ichida ulanish satri emas, parol bor — u parol sifatida ishlatiladi")
           if pw:
               pw = pw.strip()
               url = f"postgresql://postgres.{ref}:{urllib.parse.quote(pw, safe='')}@{host}:5432/postgres"
