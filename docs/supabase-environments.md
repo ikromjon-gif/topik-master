@@ -11,7 +11,7 @@ Organization: `ikromjon Org` (Free plan — bir vaqtda 2 ta faol loyiha).
 
 | Muhit | Migratsiyalar | Seed | Security advisor |
 |---|---|---|---|
-| staging | 4/4 qo‘llangan + admin_users, audio_learner_read (6/6) | yuklangan (workflow) | 1 ERROR + 4 WARN — ataylab (pastda) |
+| staging | 6/7 (rls_performance — tasdiq kutilmoqda) | yuklangan (workflow) | 1 ERROR + 4 WARN — ataylab (pastda) |
 | production | 0/4 | yo‘q | — |
 
 ### Advisor'dagi qolgan ogohlantirishlar (ataylab)
