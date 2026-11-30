@@ -119,6 +119,7 @@ export const secondaryRoutes: NavItem[] = [
   { href: "/notifications", label: "Bildirishnomalar", icon: <BellIcon />, description: "Eslatmalar va yangiliklar." },
   { href: "/admin", label: "Admin panel", icon: <ShieldIcon />, description: "Kontentni ko‘rib chiqish va foydalanuvchilar." },
   { href: "/admin/content", label: "Kontent", title: "Admin · Kontent", icon: <ShieldIcon />, description: "Draft kontentni ko‘rib chiqish." },
+  { href: "/admin/audio", label: "Audio", title: "Admin · Audio", icon: <ShieldIcon />, description: "Lug‘at talaffuzi uchun native yozuvlar." },
   { href: "/admin/users", label: "Foydalanuvchilar", title: "Admin · Foydalanuvchilar", icon: <ShieldIcon />, description: "Rollarni boshqarish." },
 ];
 

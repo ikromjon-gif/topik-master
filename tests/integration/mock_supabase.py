@@ -170,8 +170,11 @@ def user_from_auth(header):
     except Exception:
         return None
 
+UPLOADS = set()  # mock: brauzer yuklagan fayllar (bucket/yo‘l)
+
 class H(BaseHTTPRequestHandler):
-    protocol_version = "HTTP/1.1"
+    # Keep-alive o‘chiq: Node (undici) eskirgan ulanishni qayta ishlatib, ba’zan so‘rov yo‘qolardi
+    protocol_version = "HTTP/1.0"
     def log_message(self, *a):
         pass
 
@@ -180,6 +183,7 @@ class H(BaseHTTPRequestHandler):
         self.send_response(code)
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(data)))
+        self.send_header("Access-Control-Allow-Origin", "*")
         for k, v in (extra or {}).items():
             self.send_header(k, v)
         self.end_headers()
@@ -195,6 +199,13 @@ class H(BaseHTTPRequestHandler):
     def do_PATCH(self): self.route()
     def do_DELETE(self): self.route()
     def do_HEAD(self): self.route()
+    def do_PUT(self): self.route()
+    def do_OPTIONS(self):
+        self.send_response(204)
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "*")
+        self.end_headers()
 
     def route(self):
         u = urlparse(self.path)
@@ -203,11 +214,25 @@ class H(BaseHTTPRequestHandler):
                 return self.auth(u)
             if u.path.startswith("/rest/v1/"):
                 return self.rest(u)
+            if u.path.startswith("/storage/v1/object/upload/sign/"):
+                p = u.path[len("/storage/v1/object/upload/sign/"):]
+                if self.command == "PUT":  # brauzerdan fayl (multipart) — mock faqat o‘qib tashlaydi
+                    n = int(self.headers.get("Content-Length") or 0)
+                    if n: self.rfile.read(n)
+                    UPLOADS.add(p)
+                    return self.send(200, {"Key": p})
+                self.body()
+                return self.send(200, {"url": f"/object/upload/sign/{p}?token=mock-upload"})
+            if u.path.startswith("/storage/v1/object/") and self.command == "DELETE":
+                self.body()
+                return self.send(200, [])
             if u.path.startswith("/storage/v1/object/sign/"):
                 p = u.path[len("/storage/v1/object/sign/"):]
                 b = self.body() if self.command == "POST" else {}
                 if isinstance(b, dict) and "paths" in b:  # createSignedUrls
                     return self.send(200, [{"path": x, "signedURL": f"/object/sign/{p}/{x}?token=mock", "error": None} for x in b["paths"]])
+                if "/AUD-V-" in p and p not in UPLOADS:
+                    return self.send(400, {"statusCode": "404", "error": "not_found", "message": "Object not found"})
                 return self.send(200, {"signedURL": f"/object/sign/{p}?token=mock"})
             self.send(404, {"message": "not found"})
         except psycopg.Error as e:
