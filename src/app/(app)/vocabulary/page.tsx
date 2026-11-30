@@ -5,6 +5,7 @@ import { routeMetadata } from "@/components/layout/route-placeholder";
 import { VerificationBadge } from "@/components/ui/badge";
 import { buttonClasses } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { PronounceButton } from "@/components/vocabulary/pronounce-button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { BookOpenIcon, InfoIcon, SearchIcon } from "@/components/ui/icons";
 import { pendingVocabCount } from "@/lib/content/pending";
@@ -44,7 +45,9 @@ export default async function VocabularyPage({
   ]);
   const items = vocab.items.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
   const pages = Math.ceil(vocab.total / PAGE_SIZE);
-  const attributions = [...new Set(vocab.items.map((i) => i.attribution).filter(Boolean))] as string[];
+  const attributions = [
+    ...new Set([...vocab.items.map((i) => i.attribution), ...vocab.items.map((i) => (i.audio?.attribution ? `Audio: ${i.audio.attribution}` : null))].filter(Boolean)),
+  ] as string[];
   const activeTopic = topics.find((t) => t.key === sp.topic);
   const isStaff = ctx.profile && ctx.profile.role !== "learner";
 
@@ -115,9 +118,12 @@ export default async function VocabularyPage({
             {items.map((v) => (
               <li key={v.id} className="min-w-0 rounded-card border border-border bg-surface p-4 shadow-card">
                 <div className="flex items-start justify-between gap-2">
-                  <p lang="ko" className="text-heading font-bold text-foreground">
-                    {v.term}
-                  </p>
+                  <div className="flex min-w-0 items-center gap-1.5">
+                    <p lang="ko" className="text-heading font-bold text-foreground">
+                      {v.term}
+                    </p>
+                    <PronounceButton text={v.term} audioUrl={v.audio?.url ?? null} />
+                  </div>
                   <VerificationBadge status={v.status} />
                 </div>
                 <p className="mt-1 text-body text-foreground">
@@ -127,9 +133,12 @@ export default async function VocabularyPage({
                   <ul className="mt-3 flex flex-col gap-2 border-t border-border pt-3">
                     {v.examples.map((e) => (
                       <li key={e.id} className="text-caption">
-                        <p lang="ko" className="text-foreground">
-                          {e.ko}
-                        </p>
+                        <div className="flex items-start gap-1">
+                          <p lang="ko" className="min-w-0 flex-1 text-foreground">
+                            {e.ko}
+                          </p>
+                          <PronounceButton text={e.ko} size="sm" className="-mt-1" />
+                        </div>
                         {e.uz && <p className="text-muted">{e.uz}</p>}
                       </li>
                     ))}

@@ -205,6 +205,9 @@ class H(BaseHTTPRequestHandler):
                 return self.rest(u)
             if u.path.startswith("/storage/v1/object/sign/"):
                 p = u.path[len("/storage/v1/object/sign/"):]
+                b = self.body() if self.command == "POST" else {}
+                if isinstance(b, dict) and "paths" in b:  # createSignedUrls
+                    return self.send(200, [{"path": x, "signedURL": f"/object/sign/{p}/{x}?token=mock", "error": None} for x in b["paths"]])
                 return self.send(200, {"signedURL": f"/object/sign/{p}?token=mock"})
             self.send(404, {"message": "not found"})
         except psycopg.Error as e:

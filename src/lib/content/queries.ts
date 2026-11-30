@@ -21,7 +21,51 @@ export type VocabItem = {
   attribution: string | null;
   meaning: { text: string; status: ContentStatus } | null;
   examples: { id: string; ko: string; uz: string | null; status: ContentStatus }[];
+  /** Huquqi tasdiqlangan native talaffuz yozuvi (qisqa muddatli signed URL) */
+  audio: { url: string; attribution: string | null } | null;
 };
+
+/**
+ * Lug‘at yozuvlari uchun talaffuz audiosi: audio_links (pronunciation) →
+ * publishable_audio_assets (huquq va sifat shartlari) → signed URL (1 soat).
+ * Huquqi tasdiqlanmagan audio bu yerga umuman kelmaydi.
+ */
+export async function getPronunciationAudio(
+  supabase: SupabaseClient,
+  entryIds: string[],
+): Promise<Map<string, { url: string; attribution: string | null }>> {
+  const out = new Map<string, { url: string; attribution: string | null }>();
+  if (entryIds.length === 0) return out;
+  const { data: links } = await supabase
+    .from("audio_links")
+    .select("asset_id, entity_id, sort")
+    .eq("entity_table", "vocab_entries")
+    .eq("purpose", "pronunciation")
+    .in("entity_id", entryIds)
+    .order("sort");
+  const linkRows = (links ?? []) as { asset_id: string; entity_id: string }[];
+  if (linkRows.length === 0) return out;
+  const { data: assets } = await supabase
+    .from("publishable_audio_assets")
+    .select("id, storage_path, attribution_text")
+    .in("id", [...new Set(linkRows.map((l) => l.asset_id))]);
+  const aMap = new Map(((assets ?? []) as { id: string; storage_path: string; attribution_text: string | null }[]).map((a) => [a.id, a]));
+  // Har bir so‘z uchun birinchi nashr qilinadigan yozuv
+  const chosen = new Map<string, { path: string; attribution: string | null }>();
+  for (const l of linkRows) {
+    const a = aMap.get(l.asset_id);
+    if (a && !chosen.has(l.entity_id)) chosen.set(l.entity_id, { path: a.storage_path.replace(/^audio\//, ""), attribution: a.attribution_text });
+  }
+  if (chosen.size === 0) return out;
+  const paths = [...new Set([...chosen.values()].map((c) => c.path))];
+  const { data: signed } = await supabase.storage.from("audio").createSignedUrls(paths, 60 * 60);
+  const urlByPath = new Map((signed ?? []).filter((x) => x.signedUrl && !x.error).map((x) => [x.path, x.signedUrl]));
+  for (const [entryId, c] of chosen) {
+    const url = urlByPath.get(c.path);
+    if (url) out.set(entryId, { url, attribution: c.attribution });
+  }
+  return out;
+}
 
 export async function getTopics(supabase: SupabaseClient) {
   const { data } = await supabase.from("topics").select("key, name_uz, name_ko, sort").order("sort");
@@ -64,13 +108,14 @@ export async function getVocabulary(
 
   const entryIds = rows.map((r) => r.id);
   const exampleIds = rows.flatMap((r) => (r.examples ?? []).map((e) => e.id));
-  const [meanings, exTr] = await Promise.all([
+  const [meanings, exTr, audio] = await Promise.all([
     entryIds.length
       ? supabase.from("translations").select("entity_id, text, status").eq("entity_table", "vocab_entries").eq("field", "meaning").eq("locale", "uz").in("entity_id", entryIds)
       : Promise.resolve({ data: [] }),
     exampleIds.length
       ? supabase.from("translations").select("entity_id, text, status").eq("entity_table", "vocab_examples").eq("locale", "uz").in("entity_id", exampleIds)
       : Promise.resolve({ data: [] }),
+    getPronunciationAudio(supabase, entryIds),
   ]);
   type Tr = { entity_id: string; text: string; status: ContentStatus };
   const mMap = new Map(((meanings.data ?? []) as Tr[]).map((t) => [t.entity_id, t]));
@@ -94,6 +139,7 @@ export async function getVocabulary(
         examples: [...(r.examples ?? [])]
           .sort((a, b) => a.sort - b.sort)
           .map((e) => ({ id: e.id, ko: e.sentence_ko, uz: eMap.get(e.id)?.text ?? null, status: e.status })),
+        audio: audio.get(r.id) ?? null,
       };
     }),
   };

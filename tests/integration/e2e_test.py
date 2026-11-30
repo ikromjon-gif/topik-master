@@ -94,6 +94,29 @@ async def main():
         n_q = await pg.locator("main ul.grid > li").count()
         check("Lug‘at: qidiruv (실시)", n_q >= 1, n_q)
         await axe(pg, "vocabulary", ax)
+        # 5a. Talaffuz: native yozuv (huquqi tasdiqlangan) va sintez ovoz
+        await pg.goto(BASE + "/vocabulary", wait_until="networkidle")
+        nb = pg.locator("[data-audio-source=native]")
+        check("Lug‘at: native talaffuz tugmasi (huquqi tasdiqlangan audio)", await nb.count() == 1, await nb.count())
+        check("Lug‘at: native audio atributsiyasi", "Audio: Ovoz: Test Speaker" in await pg.locator("main").inner_text())
+        check("Lug‘at: koreyscha ovozi yo‘q brauzerda sintez tugmasi chiqmaydi", await pg.locator("[data-audio-source=synthetic]").count() == 0)
+        sp = await ctx.new_page()
+        await sp.add_init_script("""
+          window.__spoken = [];
+          const v = [{ lang: 'ko-KR', name: 'Test Korean', localService: true, default: false, voiceURI: 'test-ko' }];
+          Object.defineProperty(window, 'speechSynthesis', { value: {
+            getVoices: () => v, speak: (u) => { window.__spoken.push(u.text + '|' + u.lang); setTimeout(() => u.onend && u.onend(), 10); },
+            cancel: () => {}, addEventListener: () => {}, removeEventListener: () => {} } });
+          window.SpeechSynthesisUtterance = function (t) { this.text = t; };
+        """)
+        await sp.goto(BASE + "/vocabulary?topic=TOP-POLITICS-WELFARE&part=1", wait_until="networkidle")
+        syn = sp.locator("[data-audio-source=synthetic]")
+        n_syn = await syn.count()
+        check("Lug‘at: koreyscha ovozli brauzerda sintez tugmasi va ‘Sintez’ belgisi", n_syn > 0 and "Sintez" in await sp.locator("main").inner_text(), n_syn)
+        await syn.first.click()
+        spoken = await sp.evaluate("window.__spoken")
+        check("Lug‘at: sintez ovoz ko-KR tilida gapiradi", len(spoken) == 1 and spoken[0].endswith("|ko-KR"), spoken)
+        await sp.close()
 
         # 5b. Grammatika (reviewed: GRM-3-001..003)
         await pg.goto(BASE + "/grammar", wait_until="networkidle")

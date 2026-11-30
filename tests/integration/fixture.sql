@@ -38,3 +38,16 @@ update public.writing_tasks set status = 'reviewed', reviewed_by = '00000000-000
 update public.model_answers set status = 'reviewed', reviewed_by = '00000000-0000-0000-0000-0000000e2e01' where key = 'WRT-53-0001-MODEL';
 update public.translations set status = 'reviewed', reviewed_by = '00000000-0000-0000-0000-0000000e2e01'
  where key in ('WRT-53-0001-INSTR-UZ', 'WRT-53-0001-MODEL-COMMENT-UZ');
+
+-- Native talaffuz audiosi (VOC-RB-0073): huquq admin tomonidan tasdiqlangan, sifat reviewed
+insert into auth.users (id, email) values ('00000000-0000-0000-0000-0000000e2e02', 'admin@e2e.test');
+update public.profiles set role = 'admin' where id = '00000000-0000-0000-0000-0000000e2e02';
+insert into public.sources (key, kind, name, license, commercial_use, redistribution_allowed, attribution_required, attribution_text, license_status, proof_url)
+values ('SRC-VT-E2E', 'original_recording', 'Native ovoz yozuvi (test)', 'Ovoz huquqi shartnomasi', true, true, true, 'Ovoz: Test Speaker', 'granted', 'legal/vt/e2e.pdf');
+insert into public.audio_assets (key, source_id, storage_path, mime, provider, rights_status, rights_verified_by, status, reviewed_by)
+select 'AUD-E2E-0073', id, 'audio/vocab/AUD-E2E-0073.mp3', 'audio/mpeg', 'native_recording',
+       'verified', '00000000-0000-0000-0000-0000000e2e02', 'reviewed', '00000000-0000-0000-0000-0000000e2e01'
+from public.sources where key = 'SRC-VT-E2E';
+insert into public.audio_links (asset_id, entity_table, entity_id, purpose)
+select a.id, 'vocab_entries', v.id, 'pronunciation'
+from public.audio_assets a, public.vocab_entries v where a.key = 'AUD-E2E-0073' and v.key = 'VOC-RB-0073';
