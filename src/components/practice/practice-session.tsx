@@ -6,6 +6,7 @@ import { Card } from "@/components/ui/card";
 import { CheckIcon, XIcon } from "@/components/ui/icons";
 import type { PracticeQuestion } from "@/lib/content/queries";
 import { submitPractice, type PracticeResult } from "@/lib/learning/practice";
+import { ListeningPlayer } from "./listening-player";
 import { cn } from "@/lib/cn";
 
 const CIRCLED = ["①", "②", "③", "④"];
@@ -54,10 +55,13 @@ export function PracticeSession({
                 <span lang="ko">{q.stem_ko}</span>
                 <span className="ml-2 text-caption font-normal text-muted">({q.points} ball)</span>
               </legend>
-              {section === "listening" && audioUrls?.[q.id] && (
-                <audio controls preload="none" src={audioUrls[q.id]} className="mb-3 w-full">
-                  Brauzeringiz audio pleerni qo‘llab-quvvatlamaydi.
-                </audio>
+              {section === "listening" && q.passage && (
+                <ListeningPlayer
+                  audioUrl={audioUrls?.[q.id] ?? null}
+                  script={q.passage.body_ko}
+                  speakers={q.passage.speakers ?? []}
+                  questionLabel={`${q.number_slot ?? idx + 1}-savol`}
+                />
               )}
               {section === "reading" && q.passage && (
                 <p lang="ko" className="mb-3 rounded-control bg-surface-muted p-3 text-body whitespace-pre-line text-foreground">
@@ -103,6 +107,12 @@ export function PracticeSession({
                   {g.isCorrect ? "To‘g‘ri!" : g.chosen ? "Noto‘g‘ri." : "Javob berilmagan."} To‘g‘ri javob: {CIRCLED[g.correctLabel - 1]}
                 </p>
                 {g.explanation && <p className="mt-1 whitespace-pre-line text-muted">{g.explanation}</p>}
+                {section === "listening" && q.passage && (
+                  <details className="mt-2">
+                    <summary className="cursor-pointer font-semibold text-primary">Ssenariy</summary>
+                    <p lang="ko" className="mt-1 whitespace-pre-line text-body text-foreground">{q.passage.body_ko}</p>
+                  </details>
+                )}
               </div>
             )}
           </Card>

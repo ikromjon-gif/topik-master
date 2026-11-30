@@ -136,6 +136,34 @@ async def main():
         check("Yozish: namunaviy javob, belgi soni va izoh", "독서량" in wt2 and "Namunaviy javob: 225 belgi" in wt2 and "Namuna 4 qismdan iborat" in wt2, wt2[-300:])
         await axe(pg, "writing", ax)
 
+        # 6a. Tinglash: native audio yo‘q → koreyscha ovozsiz brauzerda ssenariy, ovozli brauzerda sintez (rollar bilan)
+        await pg.goto(BASE + "/listening", wait_until="networkidle")
+        await pg.wait_for_selector("text=Ssenariyni o‘qib chiqish", timeout=5000)  # ovozlar tekshiruvi ~1,5 s
+        lt = await pg.locator("main").inner_text()
+        check("Tinglash: native audio yo‘q savol ham ko‘rsatiladi (1 ta)", await pg.locator("fieldset").count() == 1, lt[:200])
+        check("Tinglash: ovozsiz brauzerda ‘Ssenariyni o‘qib chiqish’", "Ssenariyni o‘qib chiqish" in lt and "sintez ovozida" in lt)
+        await axe(pg, "listening", ax)
+        lp = await ctx.new_page()
+        await lp.add_init_script("""
+          window.__spoken = [];
+          const v = [{ lang: 'ko-KR', name: 'Test Korean', localService: true, default: false, voiceURI: 'test-ko' }];
+          Object.defineProperty(window, 'speechSynthesis', { value: {
+            getVoices: () => v, speak: (u) => { window.__spoken.push(u.text + '|' + u.pitch); setTimeout(() => u.onend && u.onend(), 5); },
+            cancel: () => {}, addEventListener: () => {}, removeEventListener: () => {} } });
+          window.SpeechSynthesisUtterance = function (t) { this.text = t; };
+        """)
+        await lp.goto(BASE + "/listening", wait_until="networkidle")
+        await lp.get_by_role("button", name=re.compile("tinglash \\(sintez ovoz\\)")).click()
+        await lp.wait_for_function("window.__spoken.length >= 2", timeout=10000)
+        spoken = await lp.evaluate("window.__spoken")
+        check("Tinglash: sintez ovoz rollar bo‘yicha (erkak past, ayol baland, bo‘sh replika o‘qilmaydi)",
+              len(spoken) == 2 and spoken[0].endswith("|0.8") and spoken[1].endswith("|1.15"), spoken)
+        await lp.locator("fieldset label").nth(0).click()
+        await lp.get_by_role("button", name="Javoblarni tekshirish").click()
+        await lp.wait_for_selector("text=Natija:", timeout=20000)
+        check("Tinglash: javobdan keyin ssenariy ochiladi", await lp.locator("summary", has_text="Ssenariy").count() == 1)
+        await lp.close()
+
         # 6. O‘qish mashqi → natija saqlanadi → statistika, xatolar
         await pg.goto(BASE + "/reading", wait_until="networkidle")
         qcount = await pg.locator("fieldset").count()
@@ -315,7 +343,7 @@ async def main():
         await pg.wait_for_selector("text=Manba qo‘shildi", timeout=15000)
         check("Audio: admin yangi yozuv manbasini qo‘shadi", "Native ovoz yozuvi — Test 2" in await pg.locator("main").inner_text())
 
-        check("axe WCAG 2.1 AA: tizimga kirgan holatdagi 15 sahifa holati", not ax, "\n".join(ax))
+        check("axe WCAG 2.1 AA: tizimga kirgan holatdagi 16 sahifa holati", not ax, "\n".join(ax))
         check("Brauzer konsolida xato yo‘q", not [e for e in errs if not e.startswith("overflow")], errs[:4])
         await b.close()
     ok = sum(r[0] for r in res)

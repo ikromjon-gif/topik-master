@@ -188,7 +188,7 @@ export type PracticeQuestion = {
   prompt_ko: string | null;
   points: number;
   status: ContentStatus;
-  passage: { id: string; body_ko: string; kind: string } | null;
+  passage: { id: string; body_ko: string; kind: string; speakers: { role: string; gender: "female" | "male" | null }[] } | null;
   audio: { storage_path: string; attribution: string | null } | null;
   options: { id: string; label: number; text_ko: string }[];
 };
@@ -201,12 +201,12 @@ export async function getPracticeQuestions(
 ): Promise<PracticeQuestion[]> {
   const { data } = await supabase
     .from("questions")
-    .select("id, key, number_slot, stem_ko, prompt_ko, points, status, passage:passages(id, body_ko, kind), options:question_options(id, label, text_ko)")
+    .select("id, key, number_slot, stem_ko, prompt_ko, points, status, passage:passages(id, body_ko, kind, speakers), options:question_options(id, label, text_ko)")
     .eq("section", section)
     .order("number_slot", { nullsFirst: false })
     .order("key")
     .limit(limit * 3);
-  type Row = Omit<PracticeQuestion, "passage" | "audio"> & { passage: One<{ id: string; body_ko: string; kind: string }> };
+  type Row = Omit<PracticeQuestion, "passage" | "audio"> & { passage: One<NonNullable<PracticeQuestion["passage"]>> };
   let rows = ((data ?? []) as unknown as Row[]).map((r) => ({ ...r, passage: one(r.passage), audio: null as PracticeQuestion["audio"] }));
   // Faqat 4 variantli savollar (nashr qilinganlarda bu DB tomonidan kafolatlangan)
   rows = rows.filter((r) => (r.options ?? []).length === 4);
@@ -219,12 +219,13 @@ export async function getPracticeQuestions(
       .select("storage_path, attribution_text, transcript_passage_id")
       .in("transcript_passage_id", passageIds);
     const aMap = new Map(((audio ?? []) as { storage_path: string; attribution_text: string | null; transcript_passage_id: string }[]).map((a) => [a.transcript_passage_id, a]));
-    // Tinglash savoli faqat huquqi va sifati tasdiqlangan audio bilan ko‘rsatiladi
+    // Huquqi va sifati tasdiqlangan native yozuv bo‘lsa — o‘sha; bo‘lmasa savol baribir
+    // ko‘rsatiladi va ssenariy qurilmaning sintez ovozida o‘qiladi ("Sintez" belgisi bilan).
     rows = rows
-      .filter((r) => r.passage && aMap.has(r.passage.id))
+      .filter((r) => r.passage)
       .map((r) => {
-        const a = aMap.get(r.passage!.id)!;
-        return { ...r, audio: { storage_path: a.storage_path, attribution: a.attribution_text } };
+        const a = aMap.get(r.passage!.id);
+        return { ...r, audio: a ? { storage_path: a.storage_path, attribution: a.attribution_text } : null };
       });
   }
   return rows.slice(0, limit).map((r) => ({ ...r, options: [...r.options].sort((a, b) => a.label - b.label) }));

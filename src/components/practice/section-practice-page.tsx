@@ -55,7 +55,7 @@ export async function SectionPracticePage({ section }: { section: "listening" | 
                 title="Mashqlar tayyorlanmoqda"
                 description={
                   isListening
-                    ? "Tinglash mashqlari original native audio yozuvlari va ularning huquqlari tasdiqlangach qo‘shiladi."
+                    ? "Tinglash mashqlari jamoa tomonidan tekshirilgach shu yerda paydo bo‘ladi."
                     : "O‘qish mashqlari jamoa tomonidan tekshirilgach shu yerda paydo bo‘ladi."
                 }
               />
@@ -66,6 +66,12 @@ export async function SectionPracticePage({ section }: { section: "listening" | 
         </div>
         <div className="flex flex-col gap-5">
           <ExamFormat section={section} />
+          {isListening && questions.some((q) => !audioUrls[q.id]) && (
+            <p className="text-xs text-muted">
+              Native audio yozuvlari tayyorlanmoqda. Hozircha ssenariy qurilmangizning koreyscha sintez ovozida o‘qiladi —
+              u haqiqiy imtihon ovozidan farq qiladi.
+            </p>
+          )}
           <p className="text-xs text-muted">
             Barcha mashqlar Sabaq uchun yaratilgan original savollar. Rasmiy TOPIK savollari platformaga ko‘chirilmaydi.
           </p>
