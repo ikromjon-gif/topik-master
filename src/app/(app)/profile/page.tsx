@@ -5,7 +5,7 @@ import { ProfileForm, ThemeSelector } from "@/components/profile/profile-forms";
 import { Badge } from "@/components/ui/badge";
 import { buttonClasses } from "@/components/ui/button";
 import { Card, CardHeader } from "@/components/ui/card";
-import { InfoIcon, SunIcon, UserIcon } from "@/components/ui/icons";
+import { InfoIcon, ShieldIcon, SunIcon, UserIcon } from "@/components/ui/icons";
 import { signOut } from "@/lib/learning/actions";
 import { getLearningContext } from "@/lib/learning/queries";
 
@@ -28,6 +28,12 @@ export default async function ProfilePage() {
                 <span className="text-foreground">{ctx.email ?? "—"}</span>
                 {ctx.profile && <Badge tone={ctx.profile.role === "learner" ? "neutral" : "primary"} size="sm">{ROLE_LABEL[ctx.profile.role]}</Badge>}
               </div>
+              {ctx.profile && ctx.profile.role !== "learner" && (
+                <Link href="/admin" className={buttonClasses({ variant: "secondary", size: "sm", className: "self-start" })}>
+                  <ShieldIcon />
+                  Admin panel
+                </Link>
+              )}
               <ProfileForm displayName={ctx.profile?.display_name ?? null} targetLevel={ctx.profile?.target_level ?? 4} />
               <form action={signOut} className="border-t border-border pt-4">
                 <button type="submit" className={buttonClasses({ variant: "outline" })}>
