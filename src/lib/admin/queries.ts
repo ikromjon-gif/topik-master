@@ -91,3 +91,69 @@ export async function listUsers(supabase: SupabaseClient): Promise<AdminUser[] |
   if (error) return null;
   return (data ?? []) as AdminUser[];
 }
+
+export type AdminAudio = {
+  id: string;
+  key: string;
+  storage_path: string;
+  mime: string;
+  duration_ms: number | null;
+  provider: string;
+  status: ContentStatus;
+  rights_status: "unverified" | "verified" | "revoked";
+  proof_url: string | null;
+  source: { key: string; name: string; license_status: string; proof_url: string | null } | null;
+  words: { key: string; term: string }[];
+  playUrl: string | null;
+};
+
+/** Lug‘at talaffuzi yozuvlari (xodimlar uchun; tinglash uchun 1 soatlik signed URL). */
+export async function listVocabAudio(supabase: SupabaseClient): Promise<AdminAudio[]> {
+  const { data } = await supabase
+    .from("audio_assets")
+    .select("id, key, storage_path, mime, duration_ms, provider, status, rights_status, proof_url, source:sources(key, name, license_status, proof_url)")
+    .like("storage_path", "audio/vocab/%")
+    .order("created_at", { ascending: false })
+    .limit(100);
+  type Row = Omit<AdminAudio, "words" | "playUrl" | "source"> & { source: AdminAudio["source"] | AdminAudio["source"][] };
+  const rows = (data ?? []) as unknown as Row[];
+  if (rows.length === 0) return [];
+  const ids = rows.map((r) => r.id);
+  const { data: links } = await supabase.from("audio_links").select("asset_id, entity_id").eq("entity_table", "vocab_entries").in("asset_id", ids);
+  const linkRows = (links ?? []) as { asset_id: string; entity_id: string }[];
+  const entryIds = [...new Set(linkRows.map((l) => l.entity_id))];
+  const { data: entries } = entryIds.length ? await supabase.from("vocab_entries").select("id, key, term").in("id", entryIds) : { data: [] };
+  const eMap = new Map(((entries ?? []) as { id: string; key: string; term: string }[]).map((e) => [e.id, e]));
+  const paths = rows.map((r) => r.storage_path.replace(/^audio\//, ""));
+  const { data: signed } = await supabase.storage.from("audio").createSignedUrls(paths, 60 * 60);
+  const urlByPath = new Map((signed ?? []).filter((x) => x.signedUrl && !x.error).map((x) => [x.path, x.signedUrl]));
+  return rows.map((r) => ({
+    ...r,
+    source: Array.isArray(r.source) ? (r.source[0] ?? null) : r.source,
+    words: linkRows.filter((l) => l.asset_id === r.id).map((l) => eMap.get(l.entity_id)).filter(Boolean) as { key: string; term: string }[],
+    playUrl: urlByPath.get(r.storage_path.replace(/^audio\//, "")) ?? null,
+  }));
+}
+
+export type RecordingSource = {
+  id: string;
+  key: string;
+  kind: string;
+  name: string;
+  holder: string | null;
+  license: string | null;
+  license_status: string;
+  proof_url: string | null;
+  attribution_text: string | null;
+  commercial_use: boolean;
+  redistribution_allowed: boolean;
+};
+
+export async function listRecordingSources(supabase: SupabaseClient): Promise<RecordingSource[]> {
+  const { data } = await supabase
+    .from("sources")
+    .select("id, key, kind, name, holder, license, license_status, proof_url, attribution_text, commercial_use, redistribution_allowed")
+    .in("kind", ["original_recording", "licensed_third_party"])
+    .order("created_at", { ascending: false });
+  return (data ?? []) as RecordingSource[];
+}

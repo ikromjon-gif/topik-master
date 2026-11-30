@@ -48,3 +48,9 @@ Faqat `editor`, `korean_expert` va `admin` rollari uchun (server tomonda `getAdm
 | `/admin/users` | faqat `admin` | Foydalanuvchilar (email bilan, `admin_list_users()`), rol berish; o‘zini admin'likdan tushirib bo‘lmaydi |
 
 Holat o‘zgarganda bog‘liq yozuvlar birga o‘zgaradi (`src/lib/admin/kinds.ts`): misollar, variantlar, izohlar, matnlar, rubrikalar va ularning tarjimalari. Qoralamaga qaytarishda boshqa yozuvlar bilan umumiy bo‘lishi mumkin bo‘lgan matn va rubrikalar o‘zgartirilmaydi.
+
+### Audio (`/admin/audio`)
+
+Lug‘at talaffuzi uchun native yozuvlar. Fayl brauzerdan **bir martalik imzolangan havola** (`createSignedUploadUrl`) orqali to‘g‘ridan-to‘g‘ri yopiq `audio` bucket'iga yuklanadi — Vercel funksiyasining 4,5 MB so‘rov chekloviga tushmaydi. Keyin server fayl borligini tekshirib `audio_assets` (draft, huquq tasdiqlanmagan) va `audio_links` (pronunciation) yozadi.
+
+O‘quvchiga chiqishi uchun: administrator **huquqni tasdiqlaydi** (DB: dalil, atributsiya, admin roli) va xodim **Ko‘rib chiqildi** qiladi. Shundan keyin `publishable_audio_assets` va `storage_audio_publishable_select` faylni o‘quvchiga ochadi; lug‘atda shu so‘z yonida native ovoz chalinadi. Yozuv manbalarini (ovoz egasi bilan shartnoma) faqat administrator qo‘shadi.

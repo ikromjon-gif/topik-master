@@ -29,6 +29,7 @@ export function AdminGate({ ctx, next }: { ctx: AdminContext; next: string }) {
 const TABS = [
   { href: "/admin", label: "Umumiy" },
   { href: "/admin/content", label: "Kontent" },
+  { href: "/admin/audio", label: "Audio" },
   { href: "/admin/users", label: "Foydalanuvchilar", adminOnly: true },
 ];
 

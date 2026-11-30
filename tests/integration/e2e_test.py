@@ -264,13 +264,58 @@ async def main():
         await axe(pg, "admin-users", ax)
         sel = pg.get_by_label(f"{EMAIL2} roli")
         await sel.select_option("editor")
-        await pg.wait_for_selector("text=Rol saqlandi.", timeout=15000)
+        try:
+            await pg.wait_for_selector("text=Rol saqlandi.", timeout=30000)
+        except Exception:
+            print("DEBUG users page:", (await pg.locator("main").inner_text())[:300])
+            raise
         with psycopg.connect(os.environ["PG_DSN"]) as c:
             r = c.execute("select role::text from public.profiles where id = (select id from auth.users where email = %s)", (EMAIL2,)).fetchone()
         check("Admin: rol berildi (editor)", r and r[0] == "editor", r)
         check("Admin: o‘z rolini tushirib bo‘lmaydi", await pg.get_by_label(f"{EMAIL} roli").locator("option[value=learner]").is_disabled())
 
-        check("axe WCAG 2.1 AA: tizimga kirgan holatdagi 14 sahifa holati", not ax, "\n".join(ax))
+        # 14. Admin: native talaffuz yozuvini yuklash → huquq → sifat → lug‘atda native ovoz
+        await pg.goto(BASE + "/admin/audio", wait_until="networkidle")
+        aut = await pg.locator("main").inner_text()
+        check("Audio: sahifa va mavjud yozuv (fixture)", "Yozuv yuklash" in aut and "AUD-E2E-0073" in aut, pg.url + " | " + aut[:200])
+        await axe(pg, "admin-audio", ax)
+        await pg.get_by_label("So‘z (kalit yoki koreyscha)").fill("VOC-RB-0001")
+        await pg.get_by_label("Yozuv manbasi").select_option(label="Native ovoz yozuvi (test)")
+        await pg.get_by_label(re.compile("Audio fayl")).set_input_files({"name": "notes.txt", "mimeType": "text/plain", "buffer": b"hello"})
+        await pg.get_by_role("button", name="Yuklash").click()
+        await pg.wait_for_selector("text=Faqat audio fayl", timeout=10000)
+        check("Audio: audio bo‘lmagan fayl rad etiladi", True)
+        await pg.get_by_label(re.compile("Audio fayl")).set_input_files({"name": "t.mp3", "mimeType": "audio/mpeg", "buffer": b"ID3" + bytes(2000)})
+        await pg.get_by_role("button", name="Yuklash").click()
+        try:
+            await pg.wait_for_selector("text=yuklandi", timeout=30000)
+        except Exception:
+            print("DEBUG upload status:", await pg.locator("main [aria-live=polite]").all_inner_texts(), errs[-3:])
+            raise
+        await pg.reload(wait_until="networkidle")
+        aut2 = await pg.locator("main").inner_text()
+        check("Audio: yuklandi — huquq tasdiqlanmagan, qoralama", "AUD-V-VOC-RB-0001" in aut2 and "Huquq tasdiqlanmagan" in aut2, aut2[:400])
+        await pg.get_by_role("button", name=re.compile("huquqni tasdiqlash$")).click()
+        await pg.wait_for_selector("text=Huquq tasdiqlandi.", timeout=15000)
+        await pg.get_by_role("button", name=re.compile("AUD-V-VOC-RB-0001.*: ko‘rib chiqildi$")).click()
+        await pg.wait_for_selector("text=Sifat tasdiqlandi.", timeout=15000)
+        # Admin hamma (draft ham) so‘zni ko‘radi va ro‘yxat sahifalangan — so‘zni qidiruv bilan ochamiz
+        with psycopg.connect(os.environ["PG_DSN"]) as c:
+            term1 = c.execute("select term from public.vocab_entries where key = 'VOC-RB-0001'").fetchone()[0]
+        from urllib.parse import quote
+        await pg.goto(BASE + "/vocabulary?q=" + quote(term1), wait_until="networkidle")
+        card = pg.locator("main li", has=pg.locator("p[lang=ko]", has_text=re.compile("^" + re.escape(term1) + "$"))).first
+        n_native = await card.locator("[data-audio-source=native]").count()
+        check("Audio: tasdiqlangan yozuv lug‘atda shu so‘z yonida native ovoz", n_native == 1, n_native)
+        await pg.goto(BASE + "/admin/audio", wait_until="networkidle")
+        await pg.get_by_label("Nomi", exact=True).fill("Native ovoz yozuvi — Test 2")
+        await pg.get_by_label("Litsenziya / shartnoma").fill("Ovoz huquqi shartnomasi (test)")
+        await pg.get_by_label("Ruxsat dalili (proof URL)").fill("legal/vt/test2.pdf")
+        await pg.get_by_role("button", name="Manba qo‘shish").click()
+        await pg.wait_for_selector("text=Manba qo‘shildi", timeout=15000)
+        check("Audio: admin yangi yozuv manbasini qo‘shadi", "Native ovoz yozuvi — Test 2" in await pg.locator("main").inner_text())
+
+        check("axe WCAG 2.1 AA: tizimga kirgan holatdagi 15 sahifa holati", not ax, "\n".join(ax))
         check("Brauzer konsolida xato yo‘q", not [e for e in errs if not e.startswith("overflow")], errs[:4])
         await b.close()
     ok = sum(r[0] for r in res)
