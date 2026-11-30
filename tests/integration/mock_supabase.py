@@ -262,6 +262,13 @@ class H(BaseHTTPRequestHandler):
                 c.execute("select set_config('request.jwt.claim.sub', %s, true)", (p["sub"],))
             else:
                 c.execute("set local role anon")
+            if table.startswith("rpc/") and self.command == "POST":
+                fn = table[len("rpc/"):]
+                if not fn.replace("_", "").isalnum():
+                    return self.send(400, {"message": "rpc name"})
+                rows = c.execute(sql.SQL("select coalesce(json_agg(z), '[]'::json) from public.{}() z").format(sql.Identifier(fn))).fetchone()[0]
+                c.commit()
+                return self.respond(rows, accept)
             if self.command in ("GET", "HEAD"):
                 items = parse_select(opts.get("select", "*"))
                 q, t = build_select(table, items, filters, embed_filters)
@@ -310,9 +317,11 @@ class H(BaseHTTPRequestHandler):
                 t = sql.Identifier(table)
                 sets = sql.SQL(", ").join(sql.SQL("{} = {}").format(sql.Identifier(k), sql.Literal(v)) for k, v in b.items())
                 wheres = [cond(sql.SQL("{}.{}").format(t, sql.Identifier(col)), opv) for col, opv in filters] or [sql.SQL("true")]
-                c.execute(sql.SQL("update public.{} set {} where {}").format(t, sets, sql.SQL(" and ").join(wheres)))
+                cur = c.execute(sql.SQL("update public.{} set {} where {}").format(t, sets, sql.SQL(" and ").join(wheres)))
+                n = cur.rowcount
                 c.commit()
-                return self.send(204)
+                extra = {"Content-Range": f"*/{n}"} if "count=exact" in prefer else None
+                return self.send(204, None, extra)
             if self.command == "DELETE":
                 t = sql.Identifier(table)
                 wheres = [cond(sql.SQL("{}.{}").format(t, sql.Identifier(col)), opv) for col, opv in filters] or [sql.SQL("false")]

@@ -13,6 +13,7 @@ import {
   TrophyIcon,
   UserIcon,
   SearchIcon,
+  ShieldIcon,
 } from "@/components/ui/icons";
 
 export type NavItem = {
@@ -116,6 +117,9 @@ export const secondaryRoutes: NavItem[] = [
   { href: "/search", label: "Qidiruv", icon: <SearchIcon />, description: "So‘z, grammatika va darslarni qidirish." },
   { href: "/design-system/dashboard", label: "Dashboard namunasi", icon: <HomeIcon /> },
   { href: "/notifications", label: "Bildirishnomalar", icon: <BellIcon />, description: "Eslatmalar va yangiliklar." },
+  { href: "/admin", label: "Admin panel", icon: <ShieldIcon />, description: "Kontentni ko‘rib chiqish va foydalanuvchilar." },
+  { href: "/admin/content", label: "Kontent", title: "Admin · Kontent", icon: <ShieldIcon />, description: "Draft kontentni ko‘rib chiqish." },
+  { href: "/admin/users", label: "Foydalanuvchilar", title: "Admin · Foydalanuvchilar", icon: <ShieldIcon />, description: "Rollarni boshqarish." },
 ];
 
 /** Mobile "Bo'limlar" sahifasida chiqadigan bo'limlar. */

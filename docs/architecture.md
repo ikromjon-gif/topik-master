@@ -36,3 +36,15 @@
 Daraja chegaralari: 3급 120, 4급 150, 5급 190, 6급 230 (300 balldan).
 Savol turlari ro'yxati (`content/meta/question-types.json`) topik.go.kr'dagi
 rasmiy materiallar bilan solishtirib tasdiqlangandan keyin qo'shiladi.
+
+## Admin panel (`/admin`)
+
+Faqat `editor`, `korean_expert` va `admin` rollari uchun (server tomonda `getAdminContext`, bazada RLS va triggerlar).
+
+| Sahifa | Kim | Nima qiladi |
+|---|---|---|
+| `/admin` | xodimlar | Kontent turlari bo‘yicha draft / reviewed / verified soni |
+| `/admin/content` | xodimlar | Tur, holat va qidiruv bo‘yicha ro‘yxat; bitta yoki tanlanganlarni (50 tagacha) ko‘rib chiqish yoki qoralamaga qaytarish; `verified` faqat `korean_expert` |
+| `/admin/users` | faqat `admin` | Foydalanuvchilar (email bilan, `admin_list_users()`), rol berish; o‘zini admin'likdan tushirib bo‘lmaydi |
+
+Holat o‘zgarganda bog‘liq yozuvlar birga o‘zgaradi (`src/lib/admin/kinds.ts`): misollar, variantlar, izohlar, matnlar, rubrikalar va ularning tarjimalari. Qoralamaga qaytarishda boshqa yozuvlar bilan umumiy bo‘lishi mumkin bo‘lgan matn va rubrikalar o‘zgartirilmaydi.
