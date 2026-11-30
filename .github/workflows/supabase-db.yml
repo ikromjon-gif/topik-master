@@ -1,8 +1,10 @@
 # Supabase bazasiga migratsiya va kontent seed'ini qo‘llash.
 #
 # Faqat qo‘lda ishga tushiriladi (Actions → "Supabase DB" → Run workflow).
-# Ulanish satri repo'da emas, GitHub Environment secret'ida saqlanadi:
-#   Settings → Environments → staging / production → secret SUPABASE_DB_URL
+# Ulanish repo'da emas, GitHub Environment secret'ida saqlanadi
+# (Settings → Environments → staging / production), ikkisidan biri:
+#   SUPABASE_DB_PASSWORD — faqat baza paroli (tavsiya: satrni workflow o‘zi yig‘adi)
+#   SUPABASE_DB_URL      — to‘liq Session pooler satri
 # "production" muhitiga "Required reviewers" qo‘yilsa, har ishga tushirish
 # egasining tasdig‘ini kutadi.
 name: Supabase DB
@@ -38,15 +40,68 @@ jobs:
     environment: ${{ inputs.target }}
     env:
       SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      # Loyiha ref'lari maxfiy emas (docs/supabase-environments.md)
+      PROJECT_REF: ${{ inputs.target == 'production' && 'gmglwubzhaicmgqhgbro' || 'gdfvdvoyjtveyiuyfgqs' }}
+      POOLER_HOST: aws-0-ap-northeast-2.pooler.supabase.com
     steps:
       - uses: actions/checkout@v4
 
-      - name: Secret mavjudligini tekshirish
+      # Ulanish satrini tayyorlaydi: SUPABASE_DB_PASSWORD bo‘lsa satrni o‘zi yig‘adi
+      # (parol URL-kodlanadi), aks holda SUPABASE_DB_URL ni tozalaydi va tekshiradi.
+      # Parol yoki satr logga hech qachon chiqmaydi.
+      - name: Ulanishni tayyorlash
         run: |
-          if [ -z "$SUPABASE_DB_URL" ]; then
-            echo "::error::'${{ inputs.target }}' muhitida SUPABASE_DB_URL secret'i yo‘q"
-            exit 1
-          fi
+          python3 - <<'PY'
+          import os, sys, urllib.parse
+          pw = os.environ.get("SUPABASE_DB_PASSWORD", "")
+          raw = os.environ.get("SUPABASE_DB_URL", "")
+          ref, host = os.environ["PROJECT_REF"], os.environ["POOLER_HOST"]
+          if not pw and raw.strip() and "://" not in raw and not any(c.isspace() for c in raw.strip()):
+              # SUPABASE_DB_URL'ga satr o‘rniga faqat parol qo‘yilgan bo‘lsa
+              pw = raw
+              print("SUPABASE_DB_URL ichida ulanish satri emas, parol bor — u parol sifatida ishlatiladi")
+          if pw:
+              pw = pw.strip()
+              url = f"postgresql://postgres.{ref}:{urllib.parse.quote(pw, safe='')}@{host}:5432/postgres"
+              print("Manba: SUPABASE_DB_PASSWORD (satr workflow ichida yig‘ildi)")
+          elif raw:
+              url = raw.strip().strip('"').strip("'").strip()
+              scheme_ok = url.startswith(("postgresql://", "postgres://"))
+              parts_ok = False
+              if scheme_ok and "@" in url:
+                  scheme, rest = url.split("://", 1)
+                  userinfo, hostpart = rest.rsplit("@", 1)
+                  if ":" in userinfo:
+                      user, pwd = userinfo.split(":", 1)
+                      # Parolni qayta kodlash: @ # / ? % kabi belgilar satrni buzmasin
+                      pwd = urllib.parse.quote(urllib.parse.unquote(pwd), safe="")
+                      url = f"{scheme}://{user}:{pwd}@{hostpart}"
+                      parts_ok = bool(pwd)
+              checks = {
+                  "postgresql:// yoki postgres:// bilan boshlanadi": scheme_ok,
+                  "foydalanuvchi:parol@manzil qismlari bor": parts_ok,
+                  "ichida bo‘sh joy yoki yangi qator yo‘q": not any(c.isspace() for c in url),
+                  "[YOUR-PASSWORD] yoki kvadrat qavs qolmagan": "YOUR-PASSWORD" not in raw and "%5B" not in url,
+                  f"loyiha ref'i ({ref}) bor": ref in url,
+                  "pooler.supabase.com manzili": "pooler.supabase.com" in url,
+              }
+              print("Manba: SUPABASE_DB_URL. Satr shakli:")
+              for k, v in checks.items():
+                  print(("  ✓ " if v else "  ✗ ") + k)
+              if not all(checks.values()):
+                  print("::error::SUPABASE_DB_URL shakli noto‘g‘ri (yuqoridagi ✗ bandlar). "
+                        "Yoki parolni alohida SUPABASE_DB_PASSWORD secret'iga qo‘ying.")
+                  sys.exit(1)
+          else:
+              print(f"::error::'{os.environ.get('TARGET')}' muhitida SUPABASE_DB_PASSWORD ham, SUPABASE_DB_URL ham yo‘q")
+              sys.exit(1)
+          print(f"::add-mask::{url}")
+          with open(os.environ["GITHUB_ENV"], "a") as f:
+              f.write(f"DB_URL={url}\n")
+          PY
+        env:
+          TARGET: ${{ inputs.target }}
 
       - uses: actions/setup-node@v4
         with:
@@ -63,15 +118,15 @@ jobs:
           npm run content:validate
 
       - name: Qo‘llanadigan migratsiyalar (dry-run)
-        run: supabase db push --db-url "$SUPABASE_DB_URL" --dry-run
+        run: supabase db push --db-url "$DB_URL" --dry-run
 
       - name: Migratsiyalarni qo‘llash
         if: inputs.mode == 'apply'
-        run: supabase db push --db-url "$SUPABASE_DB_URL"
+        run: supabase db push --db-url "$DB_URL"
 
       - name: Kontent seed'i
         if: inputs.mode == 'apply' && inputs.seed
         run: |
           sudo apt-get install -y -qq postgresql-client >/dev/null
-          psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -q -f supabase/seed/content.sql
-          psql "$SUPABASE_DB_URL" -At -c "select 'lug‘at: ' || count(*) from public.vocab_entries union all select 'savollar: ' || count(*) from public.questions union all select 'grammatika: ' || count(*) from public.grammar_points"
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -q -f supabase/seed/content.sql
+          psql "$DB_URL" -At -c "select 'lug‘at: ' || count(*) from public.vocab_entries union all select 'savollar: ' || count(*) from public.questions union all select 'grammatika: ' || count(*) from public.grammar_points"
