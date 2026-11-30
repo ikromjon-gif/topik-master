@@ -30,3 +30,9 @@ AUD-L-0001-v1.mp3   # veb
 ## Bazaga qo‘shish
 
 `audio_assets` yozuvi: `source` (original_recording), `license`, `commercial_use`, `redistribution_allowed`, `attribution_required`, `proof_url` (shartnoma), `voice_talent_id`. Keyin `audio_links` orqali savol yoki matnga bog‘lanadi. Huquq maydonlaridan biri tasdiqlanmasa, `guard_audio_rights` nashrga yo‘l qo‘ymaydi.
+
+## Lug‘at talaffuzi
+
+Lug‘at so‘zlari uchun yozuvlar ham shu tartibda: `AUD-V-<so‘z kaliti>` (masalan `AUD-V-VOC-RB-0073.mp3`), `audio/vocab/` papkasida. `audio_links`: `entity_table = 'vocab_entries'`, `purpose = 'pronunciation'`.
+
+Yozuv bo‘lmagan so‘zda ilova qurilmaning koreyscha **sintez ovozini** ishlatadi (fayl saqlanmaydi, “Sintez” deb belgilanadi). Huquqi tasdiqlangan native yozuv qo‘shilishi bilan o‘sha so‘zda avtomatik native ovoz chalinadi.
