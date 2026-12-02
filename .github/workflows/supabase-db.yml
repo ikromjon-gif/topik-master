@@ -122,7 +122,8 @@ jobs:
 
       - name: Migratsiyalarni qo‘llash
         if: inputs.mode == 'apply'
-        run: supabase db push --db-url "$DB_URL"
+        # `apply` rejimini qo‘lda tanlashning o‘zi tasdiq: CLI v2.6x+ CI'da --yes talab qiladi
+        run: supabase db push --db-url "$DB_URL" --yes
 
       - name: Kontent seed'i
         if: inputs.mode == 'apply' && inputs.seed
