@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SECTION_META } from "@/components/dashboard/section-meta";
-import { TodayPlan } from "@/components/dashboard/today-plan";
+import { PlanTaskList, TodayPlan } from "@/components/dashboard/today-plan";
 import { PageContainer } from "@/components/layout/page-container";
 import { routeMetadata } from "@/components/layout/route-placeholder";
 import { StartPlanForm } from "@/components/plan/start-plan-form";
@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { buttonClasses } from "@/components/ui/button";
 import { Card, CardHeader } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
-import { CalendarIcon, CheckIcon } from "@/components/ui/icons";
+import { CalendarIcon, CheckIcon, ClockIcon } from "@/components/ui/icons";
 import { ProgressBar } from "@/components/ui/progress";
 import { addDays } from "@/lib/dashboard/dates.ts";
 import { computeDashboard } from "@/lib/dashboard/metrics.ts";
@@ -102,6 +102,9 @@ export default async function PlanPage() {
   const view = computeDashboard(input);
   const p = view.plan!;
   const weeks = Math.ceil(p.totalDays / 7);
+  // Bugungi kungacha (shu kun ham) belgilash mumkin; reja tugagan bo‘lsa — hammasi
+  const lastOpenDay = p.finished ? p.totalDays : (p.currentDay ?? 0);
+  const overdue = input.tasks.filter((t) => t.day < (p.finished ? p.totalDays + 1 : lastOpenDay) && !t.completedOn);
 
   return (
     <PageContainer title={title} description={plan.template.title}>
@@ -125,6 +128,18 @@ export default async function PlanPage() {
         </Card>
 
         {!p.finished && p.currentDay && <TodayPlan view={view} onToggle={toggleTask} />}
+
+        {overdue.length > 0 && (
+          <Card>
+            <CardHeader
+              title="Qolib ketgan topshiriqlar"
+              icon={<ClockIcon />}
+              description="O‘tgan kunlarning bajarilmagan topshiriqlari. Bajarib, belgilang — kun ham bajarilgan hisoblanadi."
+              action={<Badge tone="warning" size="sm">{overdue.length} ta</Badge>}
+            />
+            <PlanTaskList items={overdue} onToggle={toggleTask} dayLabel />
+          </Card>
+        )}
 
         {Array.from({ length: weeks }, (_, w) => (
           <section key={w} aria-labelledby={`week-${w}`}>
@@ -159,9 +174,11 @@ export default async function PlanPage() {
                         <p className="text-caption text-muted">Topshiriq belgilanmagan.</p>
                       ) : (
                         <ul className="flex flex-col gap-1.5">
-                          {dayTasks.map((t) => (
-                            <li key={t.id} className="flex min-w-0 items-center gap-2 text-caption">
+                          {dayTasks.map((t) => {
+                            const meta = SECTION_META[t.section];
+                            const circle = (
                               <span
+                                aria-hidden="true"
                                 className={cn(
                                   "grid size-4 shrink-0 place-items-center rounded-full border",
                                   t.completedOn ? "border-success bg-success text-white dark:text-background" : "border-border-strong",
@@ -169,12 +186,35 @@ export default async function PlanPage() {
                               >
                                 {t.completedOn && <CheckIcon className="size-3" strokeWidth={3} />}
                               </span>
-                              <span className="sr-only">{t.completedOn ? "Bajarilgan:" : "Bajarilmagan:"}</span>
-                              <span className="min-w-0 truncate text-foreground">
-                                {SECTION_META[t.section].short}: {t.title}
-                              </span>
-                            </li>
-                          ))}
+                            );
+                            const open = day <= lastOpenDay;
+                            return (
+                              <li key={t.id} className="flex min-w-0 items-center gap-1.5 text-caption">
+                                {open ? (
+                                  <form action={toggleTask} className="shrink-0">
+                                    <input type="hidden" name="taskId" value={t.id} />
+                                    <input type="hidden" name="done" value={t.completedOn ? "false" : "true"} />
+                                    <button
+                                      type="submit"
+                                      aria-pressed={Boolean(t.completedOn)}
+                                      aria-label={`${day}-kun, ${meta.label}: ${t.title} — ${t.completedOn ? "bajarilmagan deb belgilash" : "bajarildi deb belgilash"}`}
+                                      className="-m-1.5 grid size-7 place-items-center rounded-full hover:bg-surface-muted"
+                                    >
+                                      {circle}
+                                    </button>
+                                  </form>
+                                ) : (
+                                  <>
+                                    {circle}
+                                    <span className="sr-only">{t.completedOn ? "Bajarilgan:" : "Bajarilmagan:"}</span>
+                                  </>
+                                )}
+                                <Link href={t.href ?? meta.href} className="min-w-0 truncate text-foreground hover:text-primary hover:underline">
+                                  {meta.short}: {t.title}
+                                </Link>
+                              </li>
+                            );
+                          })}
                         </ul>
                       )}
                     </li>

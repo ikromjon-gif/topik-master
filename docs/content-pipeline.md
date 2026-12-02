@@ -60,7 +60,7 @@ Barcha yozuvlar `SRC-SABAQ-ORIGINAL`, `authored_by: ai`, `status: draft`. Mutaxa
 | `content/meta/question-types.json` | 13 savol turi (tinglash 4, o‘qish 6, yozish 3), TOPIK II PBT formati bo‘yicha |
 | `content/grammar/level-3.json`, `level-4.json` | 30 grammatika (3급 15, 4급 15), har birida formula, o‘zbekcha izoh, 3 misol |
 | `content/reading/set-01.json` | 20 o‘qish savoli (1–18 raqamlari), 3 matn; joy nomi to‘qima (새솔시) |
-| `content/listening/set-01.json` | 6 tinglash ssenariysi va savoli (4, 5, 9, 10, 13, 17); audio yo‘q |
+| `content/listening/set-01.json`, `set-02.json` | 20 tinglash ssenariysi va savoli (4–20-raqamlar); native audio hali yo‘q |
 | `content/listening/RECORDING-PLAN.md` | Native speaker yozuvi, format, nomlash va huquq tartibi |
 | `content/writing/set-01.json` | 3 rubrika (51–52, 53, 54) va 8 topshiriq namunaviy javob bilan |
 

@@ -62,7 +62,7 @@ const toggleSchema = z.object({
   done: z.enum(["true", "false"]),
 });
 
-/** Bugungi topshiriqni bajarilgan / bajarilmagan deb belgilash. */
+/** Topshiriqni bajarilgan / bajarilmagan deb belgilash (bugungi yoki qolib ketgan; bajarilgan sana — bugun). */
 export async function toggleTask(formData: FormData): Promise<void> {
   const parsed = toggleSchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) return;
@@ -70,6 +70,12 @@ export async function toggleTask(formData: FormData): Promise<void> {
   if (ctx.state !== "signed-in") return;
   const plan = await getActivePlan(ctx.supabase, ctx.userId);
   if (!plan) return;
+
+  // Bugungi va o‘tgan kunlarning topshiriqlarini belgilash mumkin; kelajakdagilarni — yo‘q
+  const { data: task } = await ctx.supabase.from("plan_template_tasks").select("day").eq("id", parsed.data.taskId).maybeSingle();
+  if (!task) return;
+  const currentDay = Math.floor((Date.parse(ctx.today) - Date.parse(plan.start_date)) / 86_400_000) + 1;
+  if (parsed.data.done === "true" && task.day > currentDay) return;
 
   if (parsed.data.done === "true") {
     await ctx.supabase.from("user_task_completions").upsert(
