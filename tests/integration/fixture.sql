@@ -51,3 +51,12 @@ from public.sources where key = 'SRC-VT-E2E';
 insert into public.audio_links (asset_id, entity_table, entity_id, purpose)
 select a.id, 'vocab_entries', v.id, 'pronunciation'
 from public.audio_assets a, public.vocab_entries v where a.key = 'AUD-E2E-0073' and v.key = 'VOC-RB-0073';
+
+-- Tinglash: QST-L-0001 (native audio yo‘q → sintez ovoz)
+update public.passages set status = 'reviewed', reviewed_by = '00000000-0000-0000-0000-0000000e2e01'
+ where id = (select passage_id from public.questions where key = 'QST-L-0001');
+update public.question_options set status = 'reviewed', reviewed_by = '00000000-0000-0000-0000-0000000e2e01'
+ where question_id = (select id from public.questions where key = 'QST-L-0001');
+update public.explanations set status = 'reviewed', reviewed_by = '00000000-0000-0000-0000-0000000e2e01'
+ where question_id = (select id from public.questions where key = 'QST-L-0001');
+update public.questions set status = 'reviewed', reviewed_by = '00000000-0000-0000-0000-0000000e2e01' where key = 'QST-L-0001';
