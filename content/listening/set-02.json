@@ -1,0 +1,1170 @@
+{
+  "passages": [
+    {
+      "key": "PSG-L-0007",
+      "source": "SRC-SABAQ-ORIGINAL",
+      "authored_by": "ai",
+      "section": "listening",
+      "kind": "dialogue",
+      "title": null,
+      "body_ko": "여자: 이 근처에 우체국이 있어요?\n남자: 네, 저기 은행 옆에 있어요. 그런데 지금은 점심시간이라 문을 닫았을 거예요.\n여자: ",
+      "speakers": [
+        {
+          "role": "여자",
+          "gender": "female"
+        },
+        {
+          "role": "남자",
+          "gender": "male"
+        }
+      ],
+      "level": 3,
+      "topic": null,
+      "translation": {
+        "text": "Ayol: Bu yaqinda pochta bormi?\nErkak: Ha, ana u bank yonida. Lekin hozir tushlik vaqti, yopiq bo‘lsa kerak.\nAyol: ",
+        "status": "draft"
+      },
+      "review": {
+        "status": "draft",
+        "reviewed_by": null,
+        "notes": [
+          "AI qoralama ssenariy — koreys tili mutaxassisi tekshirishi kerak.",
+          "Native audio hali yozilmagan: yozuv bog‘languncha ssenariy qurilmaning sintez ovozida o‘qiladi."
+        ]
+      }
+    },
+    {
+      "key": "PSG-L-0008",
+      "source": "SRC-SABAQ-ORIGINAL",
+      "authored_by": "ai",
+      "section": "listening",
+      "kind": "dialogue",
+      "title": null,
+      "body_ko": "남자: 다음 주 발표 준비는 잘 돼 가요?\n여자: 자료는 다 모았는데 아직 슬라이드를 못 만들었어요.\n남자: ",
+      "speakers": [
+        {
+          "role": "남자",
+          "gender": "male"
+        },
+        {
+          "role": "여자",
+          "gender": "female"
+        }
+      ],
+      "level": 3,
+      "topic": null,
+      "translation": {
+        "text": "Erkak: Keyingi haftadagi taqdimotga tayyorgarlik yaxshi ketyaptimi?\nAyol: Materiallarni yig‘ib bo‘ldim, lekin slaydlarni hali qilmadim.\nErkak: ",
+        "status": "draft"
+      },
+      "review": {
+        "status": "draft",
+        "reviewed_by": null,
+        "notes": [
+          "AI qoralama ssenariy — koreys tili mutaxassisi tekshirishi kerak.",
+          "Native audio hali yozilmagan: yozuv bog‘languncha ssenariy qurilmaning sintez ovozida o‘qiladi."
+        ]
+      }
+    },
+    {
+      "key": "PSG-L-0009",
+      "source": "SRC-SABAQ-ORIGINAL",
+      "authored_by": "ai",
+      "section": "listening",
+      "kind": "dialogue",
+      "title": null,
+      "body_ko": "여자: 주문하신 책이 아직 안 들어왔어요.\n남자: 언제쯤 받을 수 있을까요?\n여자: ",
+      "speakers": [
+        {
+          "role": "여자",
+          "gender": "female"
+        },
+        {
+          "role": "남자",
+          "gender": "male"
+        }
+      ],
+      "level": 3,
+      "topic": null,
+      "translation": {
+        "text": "Ayol: Buyurtma qilgan kitobingiz hali kelmadi.\nErkak: Taxminan qachon olsam bo‘ladi?\nAyol: ",
+        "status": "draft"
+      },
+      "review": {
+        "status": "draft",
+        "reviewed_by": null,
+        "notes": [
+          "AI qoralama ssenariy — koreys tili mutaxassisi tekshirishi kerak.",
+          "Native audio hali yozilmagan: yozuv bog‘languncha ssenariy qurilmaning sintez ovozida o‘qiladi."
+        ]
+      }
+    },
+    {
+      "key": "PSG-L-0010",
+      "source": "SRC-SABAQ-ORIGINAL",
+      "authored_by": "ai",
+      "section": "listening",
+      "kind": "dialogue",
+      "title": null,
+      "body_ko": "남자: 요즘 회사 일이 많아서 운동을 전혀 못 하고 있어요.\n여자: 저도 그래요. 그래서 요즘은 엘리베이터 대신 계단을 이용해요.\n남자: ",
+      "speakers": [
+        {
+          "role": "남자",
+          "gender": "male"
+        },
+        {
+          "role": "여자",
+          "gender": "female"
+        }
+      ],
+      "level": 3,
+      "topic": null,
+      "translation": {
+        "text": "Erkak: Shu kunlarda ishim ko‘p, umuman sport qila olmayapman.\nAyol: Men ham shunday. Shuning uchun hozir liftning o‘rniga zinadan foydalanaman.\nErkak: ",
+        "status": "draft"
+      },
+      "review": {
+        "status": "draft",
+        "reviewed_by": null,
+        "notes": [
+          "AI qoralama ssenariy — koreys tili mutaxassisi tekshirishi kerak.",
+          "Native audio hali yozilmagan: yozuv bog‘languncha ssenariy qurilmaning sintez ovozida o‘qiladi."
+        ]
+      }
+    },
+    {
+      "key": "PSG-L-0011",
+      "source": "SRC-SABAQ-ORIGINAL",
+      "authored_by": "ai",
+      "section": "listening",
+      "kind": "dialogue",
+      "title": null,
+      "body_ko": "여자: 이 바지를 좀 바꾸고 싶은데요. 사이즈가 작아서요.\n남자: 영수증 가지고 오셨어요?\n여자: 네, 여기 있어요.\n남자: 큰 사이즈는 창고에 있으니까 잠깐만 기다려 주세요. 그동안 저쪽에서 다른 색도 한번 보세요.",
+      "speakers": [
+        {
+          "role": "여자",
+          "gender": "female"
+        },
+        {
+          "role": "남자",
+          "gender": "male"
+        }
+      ],
+      "level": 3,
+      "topic": null,
+      "translation": {
+        "text": "Ayol: Bu shimni almashtirmoqchi edim. O‘lchami kichik ekan.\nErkak: Chekni olib keldingizmi?\nAyol: Ha, mana.\nErkak: Katta o‘lchami omborda, biroz kuting. Shu orada ana u yerda boshqa ranglarini ham ko‘rib turing.",
+        "status": "draft"
+      },
+      "review": {
+        "status": "draft",
+        "reviewed_by": null,
+        "notes": [
+          "AI qoralama ssenariy — koreys tili mutaxassisi tekshirishi kerak.",
+          "Native audio hali yozilmagan: yozuv bog‘languncha ssenariy qurilmaning sintez ovozida o‘qiladi."
+        ]
+      }
+    },
+    {
+      "key": "PSG-L-0012",
+      "source": "SRC-SABAQ-ORIGINAL",
+      "authored_by": "ai",
+      "section": "listening",
+      "kind": "dialogue",
+      "title": null,
+      "body_ko": "남자: 내일 회의실 예약했어요?\n여자: 아니요, 아직이요. 지금 하려고 했어요.\n남자: 3층 회의실은 이미 다 찼대요. 5층에 한번 전화해 보세요.\n여자: 알겠어요. 바로 연락해 볼게요.",
+      "speakers": [
+        {
+          "role": "남자",
+          "gender": "male"
+        },
+        {
+          "role": "여자",
+          "gender": "female"
+        }
+      ],
+      "level": 3,
+      "topic": null,
+      "translation": {
+        "text": "Erkak: Ertangi majlis xonasini band qildingizmi?\nAyol: Yo‘q, hali. Hozir qilmoqchi edim.\nErkak: 3-qavatdagi xonalar band ekan. 5-qavatga qo‘ng‘iroq qilib ko‘ring.\nAyol: Xo‘p. Darrov bog‘lanaman.",
+        "status": "draft"
+      },
+      "review": {
+        "status": "draft",
+        "reviewed_by": null,
+        "notes": [
+          "AI qoralama ssenariy — koreys tili mutaxassisi tekshirishi kerak.",
+          "Native audio hali yozilmagan: yozuv bog‘languncha ssenariy qurilmaning sintez ovozida o‘qiladi."
+        ]
+      }
+    },
+    {
+      "key": "PSG-L-0013",
+      "source": "SRC-SABAQ-ORIGINAL",
+      "authored_by": "ai",
+      "section": "listening",
+      "kind": "dialogue",
+      "title": null,
+      "body_ko": "여자: 선생님, 장학금 신청 서류는 어디에 내야 해요?\n남자: 학과 사무실에 내면 돼요. 그런데 추천서도 같이 내야 하는데 준비했어요?\n여자: 아니요, 몰랐어요.\n남자: 그럼 먼저 지도 교수님께 추천서를 부탁드리세요. 마감이 금요일이니까 서두르는 게 좋겠어요.",
+      "speakers": [
+        {
+          "role": "여자",
+          "gender": "female"
+        },
+        {
+          "role": "남자",
+          "gender": "male"
+        }
+      ],
+      "level": 3,
+      "topic": null,
+      "translation": {
+        "text": "Ayol: Ustoz, stipendiya hujjatlarini qayerga topshirish kerak?\nErkak: Fakultet idorasiga topshirasiz. Lekin tavsiyanoma ham kerak, tayyorlaganmisiz?\nAyol: Yo‘q, bilmagan ekanman.\nErkak: Unda avval ilmiy rahbaringizdan tavsiyanoma so‘rang. Muddat juma kuni, shoshilgan ma’qul.",
+        "status": "draft"
+      },
+      "review": {
+        "status": "draft",
+        "reviewed_by": null,
+        "notes": [
+          "AI qoralama ssenariy — koreys tili mutaxassisi tekshirishi kerak.",
+          "Native audio hali yozilmagan: yozuv bog‘languncha ssenariy qurilmaning sintez ovozida o‘qiladi."
+        ]
+      }
+    },
+    {
+      "key": "PSG-L-0014",
+      "source": "SRC-SABAQ-ORIGINAL",
+      "authored_by": "ai",
+      "section": "listening",
+      "kind": "dialogue",
+      "title": null,
+      "body_ko": "남자: 노트북 화면이 갑자기 안 나와요.\n여자: 충전기는 연결했어요?\n남자: 네, 연결했는데도 그래요.\n여자: 그럼 서비스 센터에 가 보는 게 좋겠어요. 제가 지금 인터넷으로 가까운 센터를 찾아볼게요.",
+      "speakers": [
+        {
+          "role": "남자",
+          "gender": "male"
+        },
+        {
+          "role": "여자",
+          "gender": "female"
+        }
+      ],
+      "level": 3,
+      "topic": null,
+      "translation": {
+        "text": "Erkak: Noutbuk ekrani birdan ko‘rinmay qoldi.\nAyol: Zaryadlovchini uladingizmi?\nErkak: Ha, ulasam ham shunday.\nAyol: Unda servis markaziga borgan ma’qul. Men hozir internetdan yaqin markazni qidirib ko‘raman.",
+        "status": "draft"
+      },
+      "review": {
+        "status": "draft",
+        "reviewed_by": null,
+        "notes": [
+          "AI qoralama ssenariy — koreys tili mutaxassisi tekshirishi kerak.",
+          "Native audio hali yozilmagan: yozuv bog‘languncha ssenariy qurilmaning sintez ovozida o‘qiladi."
+        ]
+      }
+    },
+    {
+      "key": "PSG-L-0015",
+      "source": "SRC-SABAQ-ORIGINAL",
+      "authored_by": "ai",
+      "section": "listening",
+      "kind": "announcement",
+      "title": null,
+      "body_ko": "남자: 승객 여러분께 안내 말씀 드립니다. 이 열차는 선로 점검으로 인해 다음 역인 새솔역에서 약 10분간 정차하겠습니다. 급하신 분들은 새솔역에서 내리셔서 맞은편 버스 정류장의 무료 셔틀버스를 이용하시기 바랍니다. 이용에 불편을 드려 죄송합니다.",
+      "speakers": [
+        {
+          "role": "남자",
+          "gender": "male"
+        }
+      ],
+      "level": 4,
+      "topic": null,
+      "translation": {
+        "text": "Erkak: Hurmatli yo‘lovchilar, e’lon. Ushbu poyezd yo‘lni tekshirish sababli keyingi bekat — Saesol bekatida taxminan 10 daqiqa to‘xtaydi. Shoshayotganlar Saesol bekatida tushib, qarshidagi avtobus bekatidan bepul servis avtobusidan foydalanishlari mumkin. Noqulaylik uchun uzr so‘raymiz.",
+        "status": "draft"
+      },
+      "review": {
+        "status": "draft",
+        "reviewed_by": null,
+        "notes": [
+          "AI qoralama ssenariy — koreys tili mutaxassisi tekshirishi kerak.",
+          "Native audio hali yozilmagan: yozuv bog‘languncha ssenariy qurilmaning sintez ovozida o‘qiladi."
+        ]
+      }
+    },
+    {
+      "key": "PSG-L-0016",
+      "source": "SRC-SABAQ-ORIGINAL",
+      "authored_by": "ai",
+      "section": "listening",
+      "kind": "news",
+      "title": null,
+      "body_ko": "여자: 새솔시가 다음 달부터 공공 자전거 이용 요금을 인하합니다. 지금까지는 한 시간에 천 원이었지만 앞으로는 오백 원만 내면 됩니다. 또 학생은 신분증을 보여 주면 첫 30분 동안 무료로 이용할 수 있습니다. 시는 이번 정책으로 자전거 이용자가 크게 늘어날 것으로 기대하고 있습니다.",
+      "speakers": [
+        {
+          "role": "여자",
+          "gender": "female"
+        }
+      ],
+      "level": 4,
+      "topic": null,
+      "translation": {
+        "text": "Ayol: Saesol shahri kelasi oydan jamoat velosipedlaridan foydalanish narxini pasaytiradi. Hozirgacha bir soati ming von edi, endi besh yuz von to‘lash kifoya. Shuningdek, talabalar guvohnomasini ko‘rsatsa, birinchi 30 daqiqani bepul foydalanadi. Shahar bu siyosat bilan velosiped foydalanuvchilari ancha ko‘payishini kutmoqda.",
+        "status": "draft"
+      },
+      "review": {
+        "status": "draft",
+        "reviewed_by": null,
+        "notes": [
+          "AI qoralama ssenariy — koreys tili mutaxassisi tekshirishi kerak.",
+          "Native audio hali yozilmagan: yozuv bog‘languncha ssenariy qurilmaning sintez ovozida o‘qiladi."
+        ]
+      }
+    },
+    {
+      "key": "PSG-L-0017",
+      "source": "SRC-SABAQ-ORIGINAL",
+      "authored_by": "ai",
+      "section": "listening",
+      "kind": "lecture",
+      "title": null,
+      "body_ko": "남자: 많은 사람들이 커피를 마시면 잠이 깬다고 생각합니다. 실제로 커피 속 카페인은 마신 후 약 30분이 지나야 효과가 나타나기 시작합니다. 그리고 그 효과는 사람에 따라 다르지만 보통 다섯 시간 이상 계속됩니다. 그래서 저녁 늦게 커피를 마시면 잠들기 어려울 수 있습니다.",
+      "speakers": [
+        {
+          "role": "남자",
+          "gender": "male"
+        }
+      ],
+      "level": 4,
+      "topic": null,
+      "translation": {
+        "text": "Erkak: Ko‘p odamlar kofe ichsa uyqu ochiladi, deb o‘ylaydi. Aslida kofedagi kofein ichilgandan keyin taxminan 30 daqiqa o‘tgach ta’sir qila boshlaydi. Bu ta’sir odamga qarab farq qiladi, lekin odatda besh soatdan ko‘proq davom etadi. Shuning uchun kechqurun kech kofe ichsa, uxlash qiyin bo‘lishi mumkin.",
+        "status": "draft"
+      },
+      "review": {
+        "status": "draft",
+        "reviewed_by": null,
+        "notes": [
+          "AI qoralama ssenariy — koreys tili mutaxassisi tekshirishi kerak.",
+          "Native audio hali yozilmagan: yozuv bog‘languncha ssenariy qurilmaning sintez ovozida o‘qiladi."
+        ]
+      }
+    },
+    {
+      "key": "PSG-L-0018",
+      "source": "SRC-SABAQ-ORIGINAL",
+      "authored_by": "ai",
+      "section": "listening",
+      "kind": "dialogue",
+      "title": null,
+      "body_ko": "남자: 요즘은 아이들이 너무 어릴 때부터 스마트폰을 사용하는 것 같아요. 물론 필요한 정보를 빨리 찾을 수 있다는 장점도 있지만, 어릴 때는 직접 몸을 움직이고 친구들과 어울리면서 배우는 게 더 중요하다고 생각해요.\n여자: 그래도 요즘 시대에 스마트폰을 아예 안 쓰게 할 수는 없잖아요.",
+      "speakers": [
+        {
+          "role": "남자",
+          "gender": "male"
+        },
+        {
+          "role": "여자",
+          "gender": "female"
+        }
+      ],
+      "level": 4,
+      "topic": null,
+      "translation": {
+        "text": "Erkak: Hozir bolalar juda yoshligidan smartfon ishlatayotganga o‘xshaydi. Albatta, kerakli ma’lumotni tez topish afzalligi bor, lekin menimcha, yoshlikda o‘zi harakat qilib, do‘stlari bilan birga bo‘lib o‘rganish muhimroq.\nAyol: Shunday bo‘lsa ham, hozirgi zamonda smartfonni umuman ishlatmaslikka majburlab bo‘lmaydi-ku.",
+        "status": "draft"
+      },
+      "review": {
+        "status": "draft",
+        "reviewed_by": null,
+        "notes": [
+          "AI qoralama ssenariy — koreys tili mutaxassisi tekshirishi kerak.",
+          "Native audio hali yozilmagan: yozuv bog‘languncha ssenariy qurilmaning sintez ovozida o‘qiladi."
+        ]
+      }
+    },
+    {
+      "key": "PSG-L-0019",
+      "source": "SRC-SABAQ-ORIGINAL",
+      "authored_by": "ai",
+      "section": "listening",
+      "kind": "dialogue",
+      "title": null,
+      "body_ko": "여자: 이번 동아리 여행 장소는 회원들 투표로 정하는 게 어때요?\n남자: 투표도 좋지만 먼저 장소마다 비용과 이동 시간을 정리해서 보여 주는 게 좋겠어요. 정보 없이 투표하면 나중에 불만이 생길 수 있거든요.",
+      "speakers": [
+        {
+          "role": "여자",
+          "gender": "female"
+        },
+        {
+          "role": "남자",
+          "gender": "male"
+        }
+      ],
+      "level": 4,
+      "topic": null,
+      "translation": {
+        "text": "Ayol: Bu galgi to‘garak sayohati joyini a’zolar ovozi bilan tanlasak-chi?\nErkak: Ovoz berish ham yaxshi, lekin avval har bir joyning xarajati va yo‘l vaqtini jamlab ko‘rsatgan ma’qul. Ma’lumotsiz ovoz bersa, keyin norozilik chiqishi mumkin.",
+        "status": "draft"
+      },
+      "review": {
+        "status": "draft",
+        "reviewed_by": null,
+        "notes": [
+          "AI qoralama ssenariy — koreys tili mutaxassisi tekshirishi kerak.",
+          "Native audio hali yozilmagan: yozuv bog‘languncha ssenariy qurilmaning sintez ovozida o‘qiladi."
+        ]
+      }
+    },
+    {
+      "key": "PSG-L-0020",
+      "source": "SRC-SABAQ-ORIGINAL",
+      "authored_by": "ai",
+      "section": "listening",
+      "kind": "dialogue",
+      "title": null,
+      "body_ko": "남자: 외국어를 배울 때 많은 사람들이 문법부터 완벽하게 공부하려고 해요. 그런데 저는 틀리더라도 일단 자주 말해 보는 게 실력을 늘리는 데 훨씬 도움이 된다고 봐요. 실수를 두려워하면 오히려 말을 못 하게 되거든요.\n여자: 그래도 기본 문법은 알아야 하지 않을까요?",
+      "speakers": [
+        {
+          "role": "남자",
+          "gender": "male"
+        },
+        {
+          "role": "여자",
+          "gender": "female"
+        }
+      ],
+      "level": 4,
+      "topic": null,
+      "translation": {
+        "text": "Erkak: Chet tilini o‘rganishda ko‘pchilik avval grammatikani mukammal o‘rganmoqchi bo‘ladi. Lekin menimcha, xato qilsa ham, avvalo tez-tez gapirib ko‘rish mahoratni oshirishga ancha ko‘proq yordam beradi. Xatodan qo‘rqsa, aksincha gapira olmay qoladi.\nAyol: Baribir asosiy grammatikani bilish kerak emasmi?",
+        "status": "draft"
+      },
+      "review": {
+        "status": "draft",
+        "reviewed_by": null,
+        "notes": [
+          "AI qoralama ssenariy — koreys tili mutaxassisi tekshirishi kerak.",
+          "Native audio hali yozilmagan: yozuv bog‘languncha ssenariy qurilmaning sintez ovozida o‘qiladi."
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "key": "QST-L-0007",
+      "source": "SRC-SABAQ-ORIGINAL",
+      "authored_by": "ai",
+      "section": "listening",
+      "type_code": "L-04-08",
+      "level": 3,
+      "passage": "PSG-L-0007",
+      "number_slot": 6,
+      "stem_ko": "다음 대화를 잘 듣고 이어질 수 있는 말로 가장 알맞은 것을 고르십시오.",
+      "prompt_ko": null,
+      "points": 2,
+      "options": [
+        {
+          "label": 1,
+          "ko": "그럼 한 시 이후에 다시 와야겠네요.",
+          "correct": true,
+          "explanation": null
+        },
+        {
+          "label": 2,
+          "ko": "은행에서 돈을 찾았어요.",
+          "correct": false,
+          "explanation": null
+        },
+        {
+          "label": 3,
+          "ko": "점심을 벌써 먹었어요.",
+          "correct": false,
+          "explanation": null
+        },
+        {
+          "label": 4,
+          "ko": "우체국은 너무 멀어요.",
+          "correct": false,
+          "explanation": null
+        }
+      ],
+      "explanation": {
+        "text": "To‘g‘ri javob ①. Erkak pochta tushlik paytida yopiqligini aytdi — mantiqiy davomi: “Unda soat birdan keyin qayta kelishim kerak ekan”. ② va ③ savolga javob emas, ④ erkakning “yaqinda” degan gapiga zid.",
+        "status": "draft"
+      },
+      "review": {
+        "status": "draft",
+        "reviewed_by": null,
+        "notes": [
+          "AI qoralama ssenariy — koreys tili mutaxassisi tekshirishi kerak.",
+          "Native audio hali yozilmagan: yozuv bog‘languncha ssenariy qurilmaning sintez ovozida o‘qiladi."
+        ]
+      }
+    },
+    {
+      "key": "QST-L-0008",
+      "source": "SRC-SABAQ-ORIGINAL",
+      "authored_by": "ai",
+      "section": "listening",
+      "type_code": "L-04-08",
+      "level": 3,
+      "passage": "PSG-L-0008",
+      "number_slot": 7,
+      "stem_ko": "다음 대화를 잘 듣고 이어질 수 있는 말로 가장 알맞은 것을 고르십시오.",
+      "prompt_ko": null,
+      "points": 2,
+      "options": [
+        {
+          "label": 1,
+          "ko": "발표가 벌써 끝났군요.",
+          "correct": false,
+          "explanation": null
+        },
+        {
+          "label": 2,
+          "ko": "자료를 다시 모아야겠어요.",
+          "correct": false,
+          "explanation": null
+        },
+        {
+          "label": 3,
+          "ko": "제가 슬라이드 만드는 걸 도와줄까요?",
+          "correct": true,
+          "explanation": null
+        },
+        {
+          "label": 4,
+          "ko": "다음 주에 휴가를 가요.",
+          "correct": false,
+          "explanation": null
+        }
+      ],
+      "explanation": {
+        "text": "To‘g‘ri javob ③. Ayol slaydlar tayyor emasligini aytdi — tabiiy javob yordam taklifi: “Slayd qilishda yordam beraymi?”. ① vaqtga zid (taqdimot keyingi hafta), ② ayol materialni yig‘ib bo‘lgan.",
+        "status": "draft"
+      },
+      "review": {
+        "status": "draft",
+        "reviewed_by": null,
+        "notes": [
+          "AI qoralama ssenariy — koreys tili mutaxassisi tekshirishi kerak.",
+          "Native audio hali yozilmagan: yozuv bog‘languncha ssenariy qurilmaning sintez ovozida o‘qiladi."
+        ]
+      }
+    },
+    {
+      "key": "QST-L-0009",
+      "source": "SRC-SABAQ-ORIGINAL",
+      "authored_by": "ai",
+      "section": "listening",
+      "type_code": "L-04-08",
+      "level": 3,
+      "passage": "PSG-L-0009",
+      "number_slot": 8,
+      "stem_ko": "다음 대화를 잘 듣고 이어질 수 있는 말로 가장 알맞은 것을 고르십시오.",
+      "prompt_ko": null,
+      "points": 2,
+      "options": [
+        {
+          "label": 1,
+          "ko": "책값은 이미 내셨어요.",
+          "correct": false,
+          "explanation": null
+        },
+        {
+          "label": 2,
+          "ko": "그 책은 아주 재미있어요.",
+          "correct": false,
+          "explanation": null
+        },
+        {
+          "label": 3,
+          "ko": "서점은 아홉 시에 열어요.",
+          "correct": false,
+          "explanation": null
+        },
+        {
+          "label": 4,
+          "ko": "이번 주 금요일쯤 도착할 거예요.",
+          "correct": true,
+          "explanation": null
+        }
+      ],
+      "explanation": {
+        "text": "To‘g‘ri javob ④. Erkak “qachon olsam bo‘ladi?” deb so‘radi — javob vaqtni bildirishi kerak: “Shu juma atrofida keladi”. Boshqa variantlar savolga javob bermaydi.",
+        "status": "draft"
+      },
+      "review": {
+        "status": "draft",
+        "reviewed_by": null,
+        "notes": [
+          "AI qoralama ssenariy — koreys tili mutaxassisi tekshirishi kerak.",
+          "Native audio hali yozilmagan: yozuv bog‘languncha ssenariy qurilmaning sintez ovozida o‘qiladi."
+        ]
+      }
+    },
+    {
+      "key": "QST-L-0010",
+      "source": "SRC-SABAQ-ORIGINAL",
+      "authored_by": "ai",
+      "section": "listening",
+      "type_code": "L-04-08",
+      "level": 3,
+      "passage": "PSG-L-0010",
+      "number_slot": 4,
+      "stem_ko": "다음 대화를 잘 듣고 이어질 수 있는 말로 가장 알맞은 것을 고르십시오.",
+      "prompt_ko": null,
+      "points": 2,
+      "options": [
+        {
+          "label": 1,
+          "ko": "좋은 방법이네요. 저도 해 봐야겠어요.",
+          "correct": true,
+          "explanation": null
+        },
+        {
+          "label": 2,
+          "ko": "엘리베이터가 고장 났어요.",
+          "correct": false,
+          "explanation": null
+        },
+        {
+          "label": 3,
+          "ko": "회사를 그만두고 싶어요.",
+          "correct": false,
+          "explanation": null
+        },
+        {
+          "label": 4,
+          "ko": "계단에서 넘어졌어요.",
+          "correct": false,
+          "explanation": null
+        }
+      ],
+      "explanation": {
+        "text": "To‘g‘ri javob ①. Ayol vaqt yo‘qligida sport o‘rniga zinadan yurishni aytdi — mos javob: “Yaxshi usul ekan, men ham sinab ko‘raman”. Lift buzilgani yoki yiqilish haqida gap yo‘q.",
+        "status": "draft"
+      },
+      "review": {
+        "status": "draft",
+        "reviewed_by": null,
+        "notes": [
+          "AI qoralama ssenariy — koreys tili mutaxassisi tekshirishi kerak.",
+          "Native audio hali yozilmagan: yozuv bog‘languncha ssenariy qurilmaning sintez ovozida o‘qiladi."
+        ]
+      }
+    },
+    {
+      "key": "QST-L-0011",
+      "source": "SRC-SABAQ-ORIGINAL",
+      "authored_by": "ai",
+      "section": "listening",
+      "type_code": "L-09-12",
+      "level": 3,
+      "passage": "PSG-L-0011",
+      "number_slot": 11,
+      "stem_ko": "다음 대화를 잘 듣고 여자가 이어서 할 행동으로 가장 알맞은 것을 고르십시오.",
+      "prompt_ko": null,
+      "points": 2,
+      "options": [
+        {
+          "label": 1,
+          "ko": "영수증을 찾는다.",
+          "correct": false,
+          "explanation": null
+        },
+        {
+          "label": 2,
+          "ko": "다른 색 바지를 구경한다.",
+          "correct": true,
+          "explanation": null
+        },
+        {
+          "label": 3,
+          "ko": "창고에 간다.",
+          "correct": false,
+          "explanation": null
+        },
+        {
+          "label": 4,
+          "ko": "바지 값을 돌려받는다.",
+          "correct": false,
+          "explanation": null
+        }
+      ],
+      "explanation": {
+        "text": "To‘g‘ri javob ②. Erkak “kuting, shu orada boshqa ranglarni ko‘ring” dedi — ayolning keyingi harakati boshqa rangdagi shimlarni ko‘rish. Omborga erkak boradi; chek allaqachon berilgan.",
+        "status": "draft"
+      },
+      "review": {
+        "status": "draft",
+        "reviewed_by": null,
+        "notes": [
+          "AI qoralama ssenariy — koreys tili mutaxassisi tekshirishi kerak.",
+          "Native audio hali yozilmagan: yozuv bog‘languncha ssenariy qurilmaning sintez ovozida o‘qiladi."
+        ]
+      }
+    },
+    {
+      "key": "QST-L-0012",
+      "source": "SRC-SABAQ-ORIGINAL",
+      "authored_by": "ai",
+      "section": "listening",
+      "type_code": "L-09-12",
+      "level": 3,
+      "passage": "PSG-L-0012",
+      "number_slot": 12,
+      "stem_ko": "다음 대화를 잘 듣고 여자가 이어서 할 행동으로 가장 알맞은 것을 고르십시오.",
+      "prompt_ko": null,
+      "points": 2,
+      "options": [
+        {
+          "label": 1,
+          "ko": "3층 회의실에 간다.",
+          "correct": false,
+          "explanation": null
+        },
+        {
+          "label": 2,
+          "ko": "회의를 취소한다.",
+          "correct": false,
+          "explanation": null
+        },
+        {
+          "label": 3,
+          "ko": "5층에 전화한다.",
+          "correct": true,
+          "explanation": null
+        },
+        {
+          "label": 4,
+          "ko": "회의 자료를 만든다.",
+          "correct": false,
+          "explanation": null
+        }
+      ],
+      "explanation": {
+        "text": "To‘g‘ri javob ③. Erkak “5-qavatga qo‘ng‘iroq qiling” dedi, ayol “darrov bog‘lanaman” deb javob berdi. 3-qavat band; majlisni bekor qilish yoki material haqida gap yo‘q.",
+        "status": "draft"
+      },
+      "review": {
+        "status": "draft",
+        "reviewed_by": null,
+        "notes": [
+          "AI qoralama ssenariy — koreys tili mutaxassisi tekshirishi kerak.",
+          "Native audio hali yozilmagan: yozuv bog‘languncha ssenariy qurilmaning sintez ovozida o‘qiladi."
+        ]
+      }
+    },
+    {
+      "key": "QST-L-0013",
+      "source": "SRC-SABAQ-ORIGINAL",
+      "authored_by": "ai",
+      "section": "listening",
+      "type_code": "L-09-12",
+      "level": 3,
+      "passage": "PSG-L-0013",
+      "number_slot": 9,
+      "stem_ko": "다음 대화를 잘 듣고 여자가 이어서 할 행동으로 가장 알맞은 것을 고르십시오.",
+      "prompt_ko": null,
+      "points": 2,
+      "options": [
+        {
+          "label": 1,
+          "ko": "지도 교수에게 추천서를 부탁한다.",
+          "correct": true,
+          "explanation": null
+        },
+        {
+          "label": 2,
+          "ko": "학과 사무실에 서류를 낸다.",
+          "correct": false,
+          "explanation": null
+        },
+        {
+          "label": 3,
+          "ko": "장학금 신청을 포기한다.",
+          "correct": false,
+          "explanation": null
+        },
+        {
+          "label": 4,
+          "ko": "금요일까지 기다린다.",
+          "correct": false,
+          "explanation": null
+        }
+      ],
+      "explanation": {
+        "text": "To‘g‘ri javob ①. Erkak “avval ilmiy rahbardan tavsiyanoma so‘rang” dedi — ayolning birinchi qiladigan ishi shu. Hujjatni topshirish tavsiyanomadan keyin bo‘ladi.",
+        "status": "draft"
+      },
+      "review": {
+        "status": "draft",
+        "reviewed_by": null,
+        "notes": [
+          "AI qoralama ssenariy — koreys tili mutaxassisi tekshirishi kerak.",
+          "Native audio hali yozilmagan: yozuv bog‘languncha ssenariy qurilmaning sintez ovozida o‘qiladi."
+        ]
+      }
+    },
+    {
+      "key": "QST-L-0014",
+      "source": "SRC-SABAQ-ORIGINAL",
+      "authored_by": "ai",
+      "section": "listening",
+      "type_code": "L-09-12",
+      "level": 3,
+      "passage": "PSG-L-0014",
+      "number_slot": 10,
+      "stem_ko": "다음 대화를 잘 듣고 여자가 이어서 할 행동으로 가장 알맞은 것을 고르십시오.",
+      "prompt_ko": null,
+      "points": 2,
+      "options": [
+        {
+          "label": 1,
+          "ko": "노트북을 충전한다.",
+          "correct": false,
+          "explanation": null
+        },
+        {
+          "label": 2,
+          "ko": "새 노트북을 산다.",
+          "correct": false,
+          "explanation": null
+        },
+        {
+          "label": 3,
+          "ko": "서비스 센터에 전화한다.",
+          "correct": false,
+          "explanation": null
+        },
+        {
+          "label": 4,
+          "ko": "가까운 서비스 센터를 검색한다.",
+          "correct": true,
+          "explanation": null
+        }
+      ],
+      "explanation": {
+        "text": "To‘g‘ri javob ④. Ayol oxirida “internetdan yaqin markazni qidiraman” dedi. Zaryadlash allaqachon sinab ko‘rilgan; yangi noutbuk yoki qo‘ng‘iroq haqida gap yo‘q.",
+        "status": "draft"
+      },
+      "review": {
+        "status": "draft",
+        "reviewed_by": null,
+        "notes": [
+          "AI qoralama ssenariy — koreys tili mutaxassisi tekshirishi kerak.",
+          "Native audio hali yozilmagan: yozuv bog‘languncha ssenariy qurilmaning sintez ovozida o‘qiladi."
+        ]
+      }
+    },
+    {
+      "key": "QST-L-0015",
+      "source": "SRC-SABAQ-ORIGINAL",
+      "authored_by": "ai",
+      "section": "listening",
+      "type_code": "L-13-16",
+      "level": 4,
+      "passage": "PSG-L-0015",
+      "number_slot": 14,
+      "stem_ko": "다음을 듣고 내용과 일치하는 것을 고르십시오.",
+      "prompt_ko": null,
+      "points": 2,
+      "options": [
+        {
+          "label": 1,
+          "ko": "열차는 새솔역에서 운행을 끝낸다.",
+          "correct": false,
+          "explanation": null
+        },
+        {
+          "label": 2,
+          "ko": "셔틀버스는 요금을 내야 한다.",
+          "correct": false,
+          "explanation": null
+        },
+        {
+          "label": 3,
+          "ko": "열차는 새솔역에서 잠시 멈춘다.",
+          "correct": true,
+          "explanation": null
+        },
+        {
+          "label": 4,
+          "ko": "선로 점검은 이미 끝났다.",
+          "correct": false,
+          "explanation": null
+        }
+      ],
+      "explanation": {
+        "text": "To‘g‘ri javob ③. E’londa poyezd Saesol bekatida “taxminan 10 daqiqa to‘xtaydi” deyildi. ① harakat tugamaydi; ② servis avtobusi bepul; ④ tekshiruv hali davom etmoqda.",
+        "status": "draft"
+      },
+      "review": {
+        "status": "draft",
+        "reviewed_by": null,
+        "notes": [
+          "AI qoralama ssenariy — koreys tili mutaxassisi tekshirishi kerak.",
+          "Native audio hali yozilmagan: yozuv bog‘languncha ssenariy qurilmaning sintez ovozida o‘qiladi."
+        ]
+      }
+    },
+    {
+      "key": "QST-L-0016",
+      "source": "SRC-SABAQ-ORIGINAL",
+      "authored_by": "ai",
+      "section": "listening",
+      "type_code": "L-13-16",
+      "level": 4,
+      "passage": "PSG-L-0016",
+      "number_slot": 15,
+      "stem_ko": "다음을 듣고 내용과 일치하는 것을 고르십시오.",
+      "prompt_ko": null,
+      "points": 2,
+      "options": [
+        {
+          "label": 1,
+          "ko": "학생은 처음 30분 동안 요금을 내지 않는다.",
+          "correct": true,
+          "explanation": null
+        },
+        {
+          "label": 2,
+          "ko": "자전거 요금은 한 시간에 천 원으로 오른다.",
+          "correct": false,
+          "explanation": null
+        },
+        {
+          "label": 3,
+          "ko": "이 정책은 이번 달에 시작되었다.",
+          "correct": false,
+          "explanation": null
+        },
+        {
+          "label": 4,
+          "ko": "자전거 이용자가 줄어들 것으로 보인다.",
+          "correct": false,
+          "explanation": null
+        }
+      ],
+      "explanation": {
+        "text": "To‘g‘ri javob ①. Talabalar guvohnoma ko‘rsatsa, birinchi 30 daqiqa bepul. ② narx 1000 dan 500 vonga tushadi; ③ siyosat kelasi oydan; ④ foydalanuvchilar ko‘payishi kutilmoqda.",
+        "status": "draft"
+      },
+      "review": {
+        "status": "draft",
+        "reviewed_by": null,
+        "notes": [
+          "AI qoralama ssenariy — koreys tili mutaxassisi tekshirishi kerak.",
+          "Native audio hali yozilmagan: yozuv bog‘languncha ssenariy qurilmaning sintez ovozida o‘qiladi."
+        ]
+      }
+    },
+    {
+      "key": "QST-L-0017",
+      "source": "SRC-SABAQ-ORIGINAL",
+      "authored_by": "ai",
+      "section": "listening",
+      "type_code": "L-13-16",
+      "level": 4,
+      "passage": "PSG-L-0017",
+      "number_slot": 16,
+      "stem_ko": "다음을 듣고 내용과 일치하는 것을 고르십시오.",
+      "prompt_ko": null,
+      "points": 2,
+      "options": [
+        {
+          "label": 1,
+          "ko": "카페인은 마시자마자 효과가 나타난다.",
+          "correct": false,
+          "explanation": null
+        },
+        {
+          "label": 2,
+          "ko": "카페인의 효과는 모든 사람에게 같다.",
+          "correct": false,
+          "explanation": null
+        },
+        {
+          "label": 3,
+          "ko": "카페인의 효과는 보통 한 시간 안에 사라진다.",
+          "correct": false,
+          "explanation": null
+        },
+        {
+          "label": 4,
+          "ko": "늦은 저녁에 마신 커피는 잠을 방해할 수 있다.",
+          "correct": true,
+          "explanation": null
+        }
+      ],
+      "explanation": {
+        "text": "To‘g‘ri javob ④. Ma’ruza oxirida kechqurun ichilgan kofe uxlashni qiyinlashtirishi mumkinligi aytildi. ① ta’sir 30 daqiqadan keyin; ② odamga qarab farq qiladi; ③ odatda besh soatdan ko‘p davom etadi.",
+        "status": "draft"
+      },
+      "review": {
+        "status": "draft",
+        "reviewed_by": null,
+        "notes": [
+          "AI qoralama ssenariy — koreys tili mutaxassisi tekshirishi kerak.",
+          "Native audio hali yozilmagan: yozuv bog‘languncha ssenariy qurilmaning sintez ovozida o‘qiladi."
+        ]
+      }
+    },
+    {
+      "key": "QST-L-0018",
+      "source": "SRC-SABAQ-ORIGINAL",
+      "authored_by": "ai",
+      "section": "listening",
+      "type_code": "L-17-20",
+      "level": 4,
+      "passage": "PSG-L-0018",
+      "number_slot": 18,
+      "stem_ko": "다음을 듣고 남자의 중심 생각으로 가장 알맞은 것을 고르십시오.",
+      "prompt_ko": null,
+      "points": 2,
+      "options": [
+        {
+          "label": 1,
+          "ko": "아이들에게 스마트폰은 꼭 필요하다.",
+          "correct": false,
+          "explanation": null
+        },
+        {
+          "label": 2,
+          "ko": "어린 아이들은 직접 경험하며 배우는 것이 더 중요하다.",
+          "correct": true,
+          "explanation": null
+        },
+        {
+          "label": 3,
+          "ko": "스마트폰으로 정보를 빨리 찾는 것이 좋다.",
+          "correct": false,
+          "explanation": null
+        },
+        {
+          "label": 4,
+          "ko": "부모가 스마트폰을 더 많이 써야 한다.",
+          "correct": false,
+          "explanation": null
+        }
+      ],
+      "explanation": {
+        "text": "To‘g‘ri javob ②. Erkakning asosiy fikri: yoshlikda harakat qilib, do‘stlar bilan birga o‘rganish muhimroq. ③ — u tan olgan afzallik, lekin asosiy fikr emas; ① bunga zid.",
+        "status": "draft"
+      },
+      "review": {
+        "status": "draft",
+        "reviewed_by": null,
+        "notes": [
+          "AI qoralama ssenariy — koreys tili mutaxassisi tekshirishi kerak.",
+          "Native audio hali yozilmagan: yozuv bog‘languncha ssenariy qurilmaning sintez ovozida o‘qiladi."
+        ]
+      }
+    },
+    {
+      "key": "QST-L-0019",
+      "source": "SRC-SABAQ-ORIGINAL",
+      "authored_by": "ai",
+      "section": "listening",
+      "type_code": "L-17-20",
+      "level": 4,
+      "passage": "PSG-L-0019",
+      "number_slot": 19,
+      "stem_ko": "다음을 듣고 남자의 중심 생각으로 가장 알맞은 것을 고르십시오.",
+      "prompt_ko": null,
+      "points": 2,
+      "options": [
+        {
+          "label": 1,
+          "ko": "여행은 가지 않는 것이 좋다.",
+          "correct": false,
+          "explanation": null
+        },
+        {
+          "label": 2,
+          "ko": "회장이 장소를 정해야 한다.",
+          "correct": false,
+          "explanation": null
+        },
+        {
+          "label": 3,
+          "ko": "투표하기 전에 필요한 정보를 먼저 알려야 한다.",
+          "correct": true,
+          "explanation": null
+        },
+        {
+          "label": 4,
+          "ko": "비용이 가장 싼 곳으로 가야 한다.",
+          "correct": false,
+          "explanation": null
+        }
+      ],
+      "explanation": {
+        "text": "To‘g‘ri javob ③. Erkak ovoz berishga qarshi emas, lekin oldin xarajat va vaqt haqidagi ma’lumotni ko‘rsatish kerak deydi. Eng arzon joy yoki rais tanlashi haqida gapirmadi.",
+        "status": "draft"
+      },
+      "review": {
+        "status": "draft",
+        "reviewed_by": null,
+        "notes": [
+          "AI qoralama ssenariy — koreys tili mutaxassisi tekshirishi kerak.",
+          "Native audio hali yozilmagan: yozuv bog‘languncha ssenariy qurilmaning sintez ovozida o‘qiladi."
+        ]
+      }
+    },
+    {
+      "key": "QST-L-0020",
+      "source": "SRC-SABAQ-ORIGINAL",
+      "authored_by": "ai",
+      "section": "listening",
+      "type_code": "L-17-20",
+      "level": 4,
+      "passage": "PSG-L-0020",
+      "number_slot": 20,
+      "stem_ko": "다음을 듣고 남자의 중심 생각으로 가장 알맞은 것을 고르십시오.",
+      "prompt_ko": null,
+      "points": 2,
+      "options": [
+        {
+          "label": 1,
+          "ko": "실수를 두려워하지 말고 자주 말해 보는 것이 중요하다.",
+          "correct": true,
+          "explanation": null
+        },
+        {
+          "label": 2,
+          "ko": "문법을 완벽하게 공부한 후에 말해야 한다.",
+          "correct": false,
+          "explanation": null
+        },
+        {
+          "label": 3,
+          "ko": "외국어는 어릴 때 배워야 한다.",
+          "correct": false,
+          "explanation": null
+        },
+        {
+          "label": 4,
+          "ko": "외국어 공부에는 좋은 교재가 필요하다.",
+          "correct": false,
+          "explanation": null
+        }
+      ],
+      "explanation": {
+        "text": "To‘g‘ri javob ①. Erkakning asosiy fikri: xatodan qo‘rqmay, tez-tez gapirish mahoratni oshiradi. ② ayolning e’tiroziga yaqin, erkak fikriga zid; ③ va ④ haqida gapirilmadi.",
+        "status": "draft"
+      },
+      "review": {
+        "status": "draft",
+        "reviewed_by": null,
+        "notes": [
+          "AI qoralama ssenariy — koreys tili mutaxassisi tekshirishi kerak.",
+          "Native audio hali yozilmagan: yozuv bog‘languncha ssenariy qurilmaning sintez ovozida o‘qiladi."
+        ]
+      }
+    }
+  ]
+}

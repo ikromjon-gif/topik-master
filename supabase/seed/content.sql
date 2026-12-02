@@ -8567,6 +8567,444 @@ on conflict (key) do update set label = excluded.label, text_ko = excluded.text_
 insert into public.explanations (key, source_id, authored_by, question_id, option_id, locale, body_md, status)
 values ('QST-L-0006-EXP', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0006'), null, 'uz', 'To‘g‘ri javob ③. Erkakning asosiy fikri: muhim ma’lumotni bir necha manba bilan solishtirib, ishonchli joydanligini tekshirish kerak. U internetdan voz kechishni aytmayapti (①), aksincha uning hammasi to‘g‘ri emasligini ta’kidlaydi (②).', 'draft')
 on conflict (key) do update set body_md = excluded.body_md;
+insert into public.passages (key, source_id, authored_by, section, kind, title, body_ko, speakers, level, topic_id, status)
+values ('PSG-L-0007', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 'listening', 'dialogue', null, '여자: 이 근처에 우체국이 있어요?
+남자: 네, 저기 은행 옆에 있어요. 그런데 지금은 점심시간이라 문을 닫았을 거예요.
+여자:', '[{"role":"여자","gender":"female"},{"role":"남자","gender":"male"}]'::jsonb, 3, null, 'draft')
+on conflict (key) do update set section = excluded.section, kind = excluded.kind, title = excluded.title, body_ko = excluded.body_ko,
+  speakers = excluded.speakers, level = excluded.level, topic_id = excluded.topic_id;
+insert into public.translations (key, source_id, authored_by, entity_table, entity_id, field, locale, text, status)
+values ('PSG-L-0007-UZ', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 'passages', (select id from public.passages where key = 'PSG-L-0007'), 'body', 'uz', 'Ayol: Bu yaqinda pochta bormi?
+Erkak: Ha, ana u bank yonida. Lekin hozir tushlik vaqti, yopiq bo‘lsa kerak.
+Ayol:', 'draft')
+on conflict (key) do update set text = excluded.text;
+insert into public.passages (key, source_id, authored_by, section, kind, title, body_ko, speakers, level, topic_id, status)
+values ('PSG-L-0008', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 'listening', 'dialogue', null, '남자: 다음 주 발표 준비는 잘 돼 가요?
+여자: 자료는 다 모았는데 아직 슬라이드를 못 만들었어요.
+남자:', '[{"role":"남자","gender":"male"},{"role":"여자","gender":"female"}]'::jsonb, 3, null, 'draft')
+on conflict (key) do update set section = excluded.section, kind = excluded.kind, title = excluded.title, body_ko = excluded.body_ko,
+  speakers = excluded.speakers, level = excluded.level, topic_id = excluded.topic_id;
+insert into public.translations (key, source_id, authored_by, entity_table, entity_id, field, locale, text, status)
+values ('PSG-L-0008-UZ', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 'passages', (select id from public.passages where key = 'PSG-L-0008'), 'body', 'uz', 'Erkak: Keyingi haftadagi taqdimotga tayyorgarlik yaxshi ketyaptimi?
+Ayol: Materiallarni yig‘ib bo‘ldim, lekin slaydlarni hali qilmadim.
+Erkak:', 'draft')
+on conflict (key) do update set text = excluded.text;
+insert into public.passages (key, source_id, authored_by, section, kind, title, body_ko, speakers, level, topic_id, status)
+values ('PSG-L-0009', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 'listening', 'dialogue', null, '여자: 주문하신 책이 아직 안 들어왔어요.
+남자: 언제쯤 받을 수 있을까요?
+여자:', '[{"role":"여자","gender":"female"},{"role":"남자","gender":"male"}]'::jsonb, 3, null, 'draft')
+on conflict (key) do update set section = excluded.section, kind = excluded.kind, title = excluded.title, body_ko = excluded.body_ko,
+  speakers = excluded.speakers, level = excluded.level, topic_id = excluded.topic_id;
+insert into public.translations (key, source_id, authored_by, entity_table, entity_id, field, locale, text, status)
+values ('PSG-L-0009-UZ', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 'passages', (select id from public.passages where key = 'PSG-L-0009'), 'body', 'uz', 'Ayol: Buyurtma qilgan kitobingiz hali kelmadi.
+Erkak: Taxminan qachon olsam bo‘ladi?
+Ayol:', 'draft')
+on conflict (key) do update set text = excluded.text;
+insert into public.passages (key, source_id, authored_by, section, kind, title, body_ko, speakers, level, topic_id, status)
+values ('PSG-L-0010', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 'listening', 'dialogue', null, '남자: 요즘 회사 일이 많아서 운동을 전혀 못 하고 있어요.
+여자: 저도 그래요. 그래서 요즘은 엘리베이터 대신 계단을 이용해요.
+남자:', '[{"role":"남자","gender":"male"},{"role":"여자","gender":"female"}]'::jsonb, 3, null, 'draft')
+on conflict (key) do update set section = excluded.section, kind = excluded.kind, title = excluded.title, body_ko = excluded.body_ko,
+  speakers = excluded.speakers, level = excluded.level, topic_id = excluded.topic_id;
+insert into public.translations (key, source_id, authored_by, entity_table, entity_id, field, locale, text, status)
+values ('PSG-L-0010-UZ', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 'passages', (select id from public.passages where key = 'PSG-L-0010'), 'body', 'uz', 'Erkak: Shu kunlarda ishim ko‘p, umuman sport qila olmayapman.
+Ayol: Men ham shunday. Shuning uchun hozir liftning o‘rniga zinadan foydalanaman.
+Erkak:', 'draft')
+on conflict (key) do update set text = excluded.text;
+insert into public.passages (key, source_id, authored_by, section, kind, title, body_ko, speakers, level, topic_id, status)
+values ('PSG-L-0011', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 'listening', 'dialogue', null, '여자: 이 바지를 좀 바꾸고 싶은데요. 사이즈가 작아서요.
+남자: 영수증 가지고 오셨어요?
+여자: 네, 여기 있어요.
+남자: 큰 사이즈는 창고에 있으니까 잠깐만 기다려 주세요. 그동안 저쪽에서 다른 색도 한번 보세요.', '[{"role":"여자","gender":"female"},{"role":"남자","gender":"male"}]'::jsonb, 3, null, 'draft')
+on conflict (key) do update set section = excluded.section, kind = excluded.kind, title = excluded.title, body_ko = excluded.body_ko,
+  speakers = excluded.speakers, level = excluded.level, topic_id = excluded.topic_id;
+insert into public.translations (key, source_id, authored_by, entity_table, entity_id, field, locale, text, status)
+values ('PSG-L-0011-UZ', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 'passages', (select id from public.passages where key = 'PSG-L-0011'), 'body', 'uz', 'Ayol: Bu shimni almashtirmoqchi edim. O‘lchami kichik ekan.
+Erkak: Chekni olib keldingizmi?
+Ayol: Ha, mana.
+Erkak: Katta o‘lchami omborda, biroz kuting. Shu orada ana u yerda boshqa ranglarini ham ko‘rib turing.', 'draft')
+on conflict (key) do update set text = excluded.text;
+insert into public.passages (key, source_id, authored_by, section, kind, title, body_ko, speakers, level, topic_id, status)
+values ('PSG-L-0012', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 'listening', 'dialogue', null, '남자: 내일 회의실 예약했어요?
+여자: 아니요, 아직이요. 지금 하려고 했어요.
+남자: 3층 회의실은 이미 다 찼대요. 5층에 한번 전화해 보세요.
+여자: 알겠어요. 바로 연락해 볼게요.', '[{"role":"남자","gender":"male"},{"role":"여자","gender":"female"}]'::jsonb, 3, null, 'draft')
+on conflict (key) do update set section = excluded.section, kind = excluded.kind, title = excluded.title, body_ko = excluded.body_ko,
+  speakers = excluded.speakers, level = excluded.level, topic_id = excluded.topic_id;
+insert into public.translations (key, source_id, authored_by, entity_table, entity_id, field, locale, text, status)
+values ('PSG-L-0012-UZ', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 'passages', (select id from public.passages where key = 'PSG-L-0012'), 'body', 'uz', 'Erkak: Ertangi majlis xonasini band qildingizmi?
+Ayol: Yo‘q, hali. Hozir qilmoqchi edim.
+Erkak: 3-qavatdagi xonalar band ekan. 5-qavatga qo‘ng‘iroq qilib ko‘ring.
+Ayol: Xo‘p. Darrov bog‘lanaman.', 'draft')
+on conflict (key) do update set text = excluded.text;
+insert into public.passages (key, source_id, authored_by, section, kind, title, body_ko, speakers, level, topic_id, status)
+values ('PSG-L-0013', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 'listening', 'dialogue', null, '여자: 선생님, 장학금 신청 서류는 어디에 내야 해요?
+남자: 학과 사무실에 내면 돼요. 그런데 추천서도 같이 내야 하는데 준비했어요?
+여자: 아니요, 몰랐어요.
+남자: 그럼 먼저 지도 교수님께 추천서를 부탁드리세요. 마감이 금요일이니까 서두르는 게 좋겠어요.', '[{"role":"여자","gender":"female"},{"role":"남자","gender":"male"}]'::jsonb, 3, null, 'draft')
+on conflict (key) do update set section = excluded.section, kind = excluded.kind, title = excluded.title, body_ko = excluded.body_ko,
+  speakers = excluded.speakers, level = excluded.level, topic_id = excluded.topic_id;
+insert into public.translations (key, source_id, authored_by, entity_table, entity_id, field, locale, text, status)
+values ('PSG-L-0013-UZ', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 'passages', (select id from public.passages where key = 'PSG-L-0013'), 'body', 'uz', 'Ayol: Ustoz, stipendiya hujjatlarini qayerga topshirish kerak?
+Erkak: Fakultet idorasiga topshirasiz. Lekin tavsiyanoma ham kerak, tayyorlaganmisiz?
+Ayol: Yo‘q, bilmagan ekanman.
+Erkak: Unda avval ilmiy rahbaringizdan tavsiyanoma so‘rang. Muddat juma kuni, shoshilgan ma’qul.', 'draft')
+on conflict (key) do update set text = excluded.text;
+insert into public.passages (key, source_id, authored_by, section, kind, title, body_ko, speakers, level, topic_id, status)
+values ('PSG-L-0014', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 'listening', 'dialogue', null, '남자: 노트북 화면이 갑자기 안 나와요.
+여자: 충전기는 연결했어요?
+남자: 네, 연결했는데도 그래요.
+여자: 그럼 서비스 센터에 가 보는 게 좋겠어요. 제가 지금 인터넷으로 가까운 센터를 찾아볼게요.', '[{"role":"남자","gender":"male"},{"role":"여자","gender":"female"}]'::jsonb, 3, null, 'draft')
+on conflict (key) do update set section = excluded.section, kind = excluded.kind, title = excluded.title, body_ko = excluded.body_ko,
+  speakers = excluded.speakers, level = excluded.level, topic_id = excluded.topic_id;
+insert into public.translations (key, source_id, authored_by, entity_table, entity_id, field, locale, text, status)
+values ('PSG-L-0014-UZ', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 'passages', (select id from public.passages where key = 'PSG-L-0014'), 'body', 'uz', 'Erkak: Noutbuk ekrani birdan ko‘rinmay qoldi.
+Ayol: Zaryadlovchini uladingizmi?
+Erkak: Ha, ulasam ham shunday.
+Ayol: Unda servis markaziga borgan ma’qul. Men hozir internetdan yaqin markazni qidirib ko‘raman.', 'draft')
+on conflict (key) do update set text = excluded.text;
+insert into public.passages (key, source_id, authored_by, section, kind, title, body_ko, speakers, level, topic_id, status)
+values ('PSG-L-0015', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 'listening', 'announcement', null, '남자: 승객 여러분께 안내 말씀 드립니다. 이 열차는 선로 점검으로 인해 다음 역인 새솔역에서 약 10분간 정차하겠습니다. 급하신 분들은 새솔역에서 내리셔서 맞은편 버스 정류장의 무료 셔틀버스를 이용하시기 바랍니다. 이용에 불편을 드려 죄송합니다.', '[{"role":"남자","gender":"male"}]'::jsonb, 4, null, 'draft')
+on conflict (key) do update set section = excluded.section, kind = excluded.kind, title = excluded.title, body_ko = excluded.body_ko,
+  speakers = excluded.speakers, level = excluded.level, topic_id = excluded.topic_id;
+insert into public.translations (key, source_id, authored_by, entity_table, entity_id, field, locale, text, status)
+values ('PSG-L-0015-UZ', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 'passages', (select id from public.passages where key = 'PSG-L-0015'), 'body', 'uz', 'Erkak: Hurmatli yo‘lovchilar, e’lon. Ushbu poyezd yo‘lni tekshirish sababli keyingi bekat — Saesol bekatida taxminan 10 daqiqa to‘xtaydi. Shoshayotganlar Saesol bekatida tushib, qarshidagi avtobus bekatidan bepul servis avtobusidan foydalanishlari mumkin. Noqulaylik uchun uzr so‘raymiz.', 'draft')
+on conflict (key) do update set text = excluded.text;
+insert into public.passages (key, source_id, authored_by, section, kind, title, body_ko, speakers, level, topic_id, status)
+values ('PSG-L-0016', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 'listening', 'news', null, '여자: 새솔시가 다음 달부터 공공 자전거 이용 요금을 인하합니다. 지금까지는 한 시간에 천 원이었지만 앞으로는 오백 원만 내면 됩니다. 또 학생은 신분증을 보여 주면 첫 30분 동안 무료로 이용할 수 있습니다. 시는 이번 정책으로 자전거 이용자가 크게 늘어날 것으로 기대하고 있습니다.', '[{"role":"여자","gender":"female"}]'::jsonb, 4, null, 'draft')
+on conflict (key) do update set section = excluded.section, kind = excluded.kind, title = excluded.title, body_ko = excluded.body_ko,
+  speakers = excluded.speakers, level = excluded.level, topic_id = excluded.topic_id;
+insert into public.translations (key, source_id, authored_by, entity_table, entity_id, field, locale, text, status)
+values ('PSG-L-0016-UZ', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 'passages', (select id from public.passages where key = 'PSG-L-0016'), 'body', 'uz', 'Ayol: Saesol shahri kelasi oydan jamoat velosipedlaridan foydalanish narxini pasaytiradi. Hozirgacha bir soati ming von edi, endi besh yuz von to‘lash kifoya. Shuningdek, talabalar guvohnomasini ko‘rsatsa, birinchi 30 daqiqani bepul foydalanadi. Shahar bu siyosat bilan velosiped foydalanuvchilari ancha ko‘payishini kutmoqda.', 'draft')
+on conflict (key) do update set text = excluded.text;
+insert into public.passages (key, source_id, authored_by, section, kind, title, body_ko, speakers, level, topic_id, status)
+values ('PSG-L-0017', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 'listening', 'lecture', null, '남자: 많은 사람들이 커피를 마시면 잠이 깬다고 생각합니다. 실제로 커피 속 카페인은 마신 후 약 30분이 지나야 효과가 나타나기 시작합니다. 그리고 그 효과는 사람에 따라 다르지만 보통 다섯 시간 이상 계속됩니다. 그래서 저녁 늦게 커피를 마시면 잠들기 어려울 수 있습니다.', '[{"role":"남자","gender":"male"}]'::jsonb, 4, null, 'draft')
+on conflict (key) do update set section = excluded.section, kind = excluded.kind, title = excluded.title, body_ko = excluded.body_ko,
+  speakers = excluded.speakers, level = excluded.level, topic_id = excluded.topic_id;
+insert into public.translations (key, source_id, authored_by, entity_table, entity_id, field, locale, text, status)
+values ('PSG-L-0017-UZ', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 'passages', (select id from public.passages where key = 'PSG-L-0017'), 'body', 'uz', 'Erkak: Ko‘p odamlar kofe ichsa uyqu ochiladi, deb o‘ylaydi. Aslida kofedagi kofein ichilgandan keyin taxminan 30 daqiqa o‘tgach ta’sir qila boshlaydi. Bu ta’sir odamga qarab farq qiladi, lekin odatda besh soatdan ko‘proq davom etadi. Shuning uchun kechqurun kech kofe ichsa, uxlash qiyin bo‘lishi mumkin.', 'draft')
+on conflict (key) do update set text = excluded.text;
+insert into public.passages (key, source_id, authored_by, section, kind, title, body_ko, speakers, level, topic_id, status)
+values ('PSG-L-0018', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 'listening', 'dialogue', null, '남자: 요즘은 아이들이 너무 어릴 때부터 스마트폰을 사용하는 것 같아요. 물론 필요한 정보를 빨리 찾을 수 있다는 장점도 있지만, 어릴 때는 직접 몸을 움직이고 친구들과 어울리면서 배우는 게 더 중요하다고 생각해요.
+여자: 그래도 요즘 시대에 스마트폰을 아예 안 쓰게 할 수는 없잖아요.', '[{"role":"남자","gender":"male"},{"role":"여자","gender":"female"}]'::jsonb, 4, null, 'draft')
+on conflict (key) do update set section = excluded.section, kind = excluded.kind, title = excluded.title, body_ko = excluded.body_ko,
+  speakers = excluded.speakers, level = excluded.level, topic_id = excluded.topic_id;
+insert into public.translations (key, source_id, authored_by, entity_table, entity_id, field, locale, text, status)
+values ('PSG-L-0018-UZ', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 'passages', (select id from public.passages where key = 'PSG-L-0018'), 'body', 'uz', 'Erkak: Hozir bolalar juda yoshligidan smartfon ishlatayotganga o‘xshaydi. Albatta, kerakli ma’lumotni tez topish afzalligi bor, lekin menimcha, yoshlikda o‘zi harakat qilib, do‘stlari bilan birga bo‘lib o‘rganish muhimroq.
+Ayol: Shunday bo‘lsa ham, hozirgi zamonda smartfonni umuman ishlatmaslikka majburlab bo‘lmaydi-ku.', 'draft')
+on conflict (key) do update set text = excluded.text;
+insert into public.passages (key, source_id, authored_by, section, kind, title, body_ko, speakers, level, topic_id, status)
+values ('PSG-L-0019', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 'listening', 'dialogue', null, '여자: 이번 동아리 여행 장소는 회원들 투표로 정하는 게 어때요?
+남자: 투표도 좋지만 먼저 장소마다 비용과 이동 시간을 정리해서 보여 주는 게 좋겠어요. 정보 없이 투표하면 나중에 불만이 생길 수 있거든요.', '[{"role":"여자","gender":"female"},{"role":"남자","gender":"male"}]'::jsonb, 4, null, 'draft')
+on conflict (key) do update set section = excluded.section, kind = excluded.kind, title = excluded.title, body_ko = excluded.body_ko,
+  speakers = excluded.speakers, level = excluded.level, topic_id = excluded.topic_id;
+insert into public.translations (key, source_id, authored_by, entity_table, entity_id, field, locale, text, status)
+values ('PSG-L-0019-UZ', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 'passages', (select id from public.passages where key = 'PSG-L-0019'), 'body', 'uz', 'Ayol: Bu galgi to‘garak sayohati joyini a’zolar ovozi bilan tanlasak-chi?
+Erkak: Ovoz berish ham yaxshi, lekin avval har bir joyning xarajati va yo‘l vaqtini jamlab ko‘rsatgan ma’qul. Ma’lumotsiz ovoz bersa, keyin norozilik chiqishi mumkin.', 'draft')
+on conflict (key) do update set text = excluded.text;
+insert into public.passages (key, source_id, authored_by, section, kind, title, body_ko, speakers, level, topic_id, status)
+values ('PSG-L-0020', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 'listening', 'dialogue', null, '남자: 외국어를 배울 때 많은 사람들이 문법부터 완벽하게 공부하려고 해요. 그런데 저는 틀리더라도 일단 자주 말해 보는 게 실력을 늘리는 데 훨씬 도움이 된다고 봐요. 실수를 두려워하면 오히려 말을 못 하게 되거든요.
+여자: 그래도 기본 문법은 알아야 하지 않을까요?', '[{"role":"남자","gender":"male"},{"role":"여자","gender":"female"}]'::jsonb, 4, null, 'draft')
+on conflict (key) do update set section = excluded.section, kind = excluded.kind, title = excluded.title, body_ko = excluded.body_ko,
+  speakers = excluded.speakers, level = excluded.level, topic_id = excluded.topic_id;
+insert into public.translations (key, source_id, authored_by, entity_table, entity_id, field, locale, text, status)
+values ('PSG-L-0020-UZ', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 'passages', (select id from public.passages where key = 'PSG-L-0020'), 'body', 'uz', 'Erkak: Chet tilini o‘rganishda ko‘pchilik avval grammatikani mukammal o‘rganmoqchi bo‘ladi. Lekin menimcha, xato qilsa ham, avvalo tez-tez gapirib ko‘rish mahoratni oshirishga ancha ko‘proq yordam beradi. Xatodan qo‘rqsa, aksincha gapira olmay qoladi.
+Ayol: Baribir asosiy grammatikani bilish kerak emasmi?', 'draft')
+on conflict (key) do update set text = excluded.text;
+insert into public.questions (key, source_id, authored_by, section, question_type_id, number_slot, level, passage_id, stem_ko, prompt_ko, points, status)
+values ('QST-L-0007', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 'listening',
+  (select id from public.question_types where code = 'L-04-08' and exam_format_version = 'topik2-pbt-2014'),
+  6, 3, (select id from public.passages where key = 'PSG-L-0007'), '다음 대화를 잘 듣고 이어질 수 있는 말로 가장 알맞은 것을 고르십시오.', null, 2, 'draft')
+on conflict (key) do update set section = excluded.section, question_type_id = excluded.question_type_id, number_slot = excluded.number_slot,
+  level = excluded.level, passage_id = excluded.passage_id, stem_ko = excluded.stem_ko, prompt_ko = excluded.prompt_ko, points = excluded.points;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0007-O1', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0007'), 1, '그럼 한 시 이후에 다시 와야겠네요.', true, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0007-O2', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0007'), 2, '은행에서 돈을 찾았어요.', false, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0007-O3', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0007'), 3, '점심을 벌써 먹었어요.', false, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0007-O4', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0007'), 4, '우체국은 너무 멀어요.', false, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.explanations (key, source_id, authored_by, question_id, option_id, locale, body_md, status)
+values ('QST-L-0007-EXP', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0007'), null, 'uz', 'To‘g‘ri javob ①. Erkak pochta tushlik paytida yopiqligini aytdi — mantiqiy davomi: “Unda soat birdan keyin qayta kelishim kerak ekan”. ② va ③ savolga javob emas, ④ erkakning “yaqinda” degan gapiga zid.', 'draft')
+on conflict (key) do update set body_md = excluded.body_md;
+insert into public.questions (key, source_id, authored_by, section, question_type_id, number_slot, level, passage_id, stem_ko, prompt_ko, points, status)
+values ('QST-L-0008', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 'listening',
+  (select id from public.question_types where code = 'L-04-08' and exam_format_version = 'topik2-pbt-2014'),
+  7, 3, (select id from public.passages where key = 'PSG-L-0008'), '다음 대화를 잘 듣고 이어질 수 있는 말로 가장 알맞은 것을 고르십시오.', null, 2, 'draft')
+on conflict (key) do update set section = excluded.section, question_type_id = excluded.question_type_id, number_slot = excluded.number_slot,
+  level = excluded.level, passage_id = excluded.passage_id, stem_ko = excluded.stem_ko, prompt_ko = excluded.prompt_ko, points = excluded.points;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0008-O1', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0008'), 1, '발표가 벌써 끝났군요.', false, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0008-O2', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0008'), 2, '자료를 다시 모아야겠어요.', false, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0008-O3', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0008'), 3, '제가 슬라이드 만드는 걸 도와줄까요?', true, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0008-O4', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0008'), 4, '다음 주에 휴가를 가요.', false, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.explanations (key, source_id, authored_by, question_id, option_id, locale, body_md, status)
+values ('QST-L-0008-EXP', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0008'), null, 'uz', 'To‘g‘ri javob ③. Ayol slaydlar tayyor emasligini aytdi — tabiiy javob yordam taklifi: “Slayd qilishda yordam beraymi?”. ① vaqtga zid (taqdimot keyingi hafta), ② ayol materialni yig‘ib bo‘lgan.', 'draft')
+on conflict (key) do update set body_md = excluded.body_md;
+insert into public.questions (key, source_id, authored_by, section, question_type_id, number_slot, level, passage_id, stem_ko, prompt_ko, points, status)
+values ('QST-L-0009', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 'listening',
+  (select id from public.question_types where code = 'L-04-08' and exam_format_version = 'topik2-pbt-2014'),
+  8, 3, (select id from public.passages where key = 'PSG-L-0009'), '다음 대화를 잘 듣고 이어질 수 있는 말로 가장 알맞은 것을 고르십시오.', null, 2, 'draft')
+on conflict (key) do update set section = excluded.section, question_type_id = excluded.question_type_id, number_slot = excluded.number_slot,
+  level = excluded.level, passage_id = excluded.passage_id, stem_ko = excluded.stem_ko, prompt_ko = excluded.prompt_ko, points = excluded.points;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0009-O1', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0009'), 1, '책값은 이미 내셨어요.', false, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0009-O2', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0009'), 2, '그 책은 아주 재미있어요.', false, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0009-O3', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0009'), 3, '서점은 아홉 시에 열어요.', false, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0009-O4', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0009'), 4, '이번 주 금요일쯤 도착할 거예요.', true, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.explanations (key, source_id, authored_by, question_id, option_id, locale, body_md, status)
+values ('QST-L-0009-EXP', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0009'), null, 'uz', 'To‘g‘ri javob ④. Erkak “qachon olsam bo‘ladi?” deb so‘radi — javob vaqtni bildirishi kerak: “Shu juma atrofida keladi”. Boshqa variantlar savolga javob bermaydi.', 'draft')
+on conflict (key) do update set body_md = excluded.body_md;
+insert into public.questions (key, source_id, authored_by, section, question_type_id, number_slot, level, passage_id, stem_ko, prompt_ko, points, status)
+values ('QST-L-0010', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 'listening',
+  (select id from public.question_types where code = 'L-04-08' and exam_format_version = 'topik2-pbt-2014'),
+  4, 3, (select id from public.passages where key = 'PSG-L-0010'), '다음 대화를 잘 듣고 이어질 수 있는 말로 가장 알맞은 것을 고르십시오.', null, 2, 'draft')
+on conflict (key) do update set section = excluded.section, question_type_id = excluded.question_type_id, number_slot = excluded.number_slot,
+  level = excluded.level, passage_id = excluded.passage_id, stem_ko = excluded.stem_ko, prompt_ko = excluded.prompt_ko, points = excluded.points;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0010-O1', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0010'), 1, '좋은 방법이네요. 저도 해 봐야겠어요.', true, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0010-O2', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0010'), 2, '엘리베이터가 고장 났어요.', false, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0010-O3', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0010'), 3, '회사를 그만두고 싶어요.', false, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0010-O4', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0010'), 4, '계단에서 넘어졌어요.', false, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.explanations (key, source_id, authored_by, question_id, option_id, locale, body_md, status)
+values ('QST-L-0010-EXP', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0010'), null, 'uz', 'To‘g‘ri javob ①. Ayol vaqt yo‘qligida sport o‘rniga zinadan yurishni aytdi — mos javob: “Yaxshi usul ekan, men ham sinab ko‘raman”. Lift buzilgani yoki yiqilish haqida gap yo‘q.', 'draft')
+on conflict (key) do update set body_md = excluded.body_md;
+insert into public.questions (key, source_id, authored_by, section, question_type_id, number_slot, level, passage_id, stem_ko, prompt_ko, points, status)
+values ('QST-L-0011', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 'listening',
+  (select id from public.question_types where code = 'L-09-12' and exam_format_version = 'topik2-pbt-2014'),
+  11, 3, (select id from public.passages where key = 'PSG-L-0011'), '다음 대화를 잘 듣고 여자가 이어서 할 행동으로 가장 알맞은 것을 고르십시오.', null, 2, 'draft')
+on conflict (key) do update set section = excluded.section, question_type_id = excluded.question_type_id, number_slot = excluded.number_slot,
+  level = excluded.level, passage_id = excluded.passage_id, stem_ko = excluded.stem_ko, prompt_ko = excluded.prompt_ko, points = excluded.points;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0011-O1', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0011'), 1, '영수증을 찾는다.', false, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0011-O2', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0011'), 2, '다른 색 바지를 구경한다.', true, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0011-O3', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0011'), 3, '창고에 간다.', false, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0011-O4', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0011'), 4, '바지 값을 돌려받는다.', false, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.explanations (key, source_id, authored_by, question_id, option_id, locale, body_md, status)
+values ('QST-L-0011-EXP', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0011'), null, 'uz', 'To‘g‘ri javob ②. Erkak “kuting, shu orada boshqa ranglarni ko‘ring” dedi — ayolning keyingi harakati boshqa rangdagi shimlarni ko‘rish. Omborga erkak boradi; chek allaqachon berilgan.', 'draft')
+on conflict (key) do update set body_md = excluded.body_md;
+insert into public.questions (key, source_id, authored_by, section, question_type_id, number_slot, level, passage_id, stem_ko, prompt_ko, points, status)
+values ('QST-L-0012', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 'listening',
+  (select id from public.question_types where code = 'L-09-12' and exam_format_version = 'topik2-pbt-2014'),
+  12, 3, (select id from public.passages where key = 'PSG-L-0012'), '다음 대화를 잘 듣고 여자가 이어서 할 행동으로 가장 알맞은 것을 고르십시오.', null, 2, 'draft')
+on conflict (key) do update set section = excluded.section, question_type_id = excluded.question_type_id, number_slot = excluded.number_slot,
+  level = excluded.level, passage_id = excluded.passage_id, stem_ko = excluded.stem_ko, prompt_ko = excluded.prompt_ko, points = excluded.points;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0012-O1', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0012'), 1, '3층 회의실에 간다.', false, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0012-O2', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0012'), 2, '회의를 취소한다.', false, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0012-O3', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0012'), 3, '5층에 전화한다.', true, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0012-O4', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0012'), 4, '회의 자료를 만든다.', false, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.explanations (key, source_id, authored_by, question_id, option_id, locale, body_md, status)
+values ('QST-L-0012-EXP', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0012'), null, 'uz', 'To‘g‘ri javob ③. Erkak “5-qavatga qo‘ng‘iroq qiling” dedi, ayol “darrov bog‘lanaman” deb javob berdi. 3-qavat band; majlisni bekor qilish yoki material haqida gap yo‘q.', 'draft')
+on conflict (key) do update set body_md = excluded.body_md;
+insert into public.questions (key, source_id, authored_by, section, question_type_id, number_slot, level, passage_id, stem_ko, prompt_ko, points, status)
+values ('QST-L-0013', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 'listening',
+  (select id from public.question_types where code = 'L-09-12' and exam_format_version = 'topik2-pbt-2014'),
+  9, 3, (select id from public.passages where key = 'PSG-L-0013'), '다음 대화를 잘 듣고 여자가 이어서 할 행동으로 가장 알맞은 것을 고르십시오.', null, 2, 'draft')
+on conflict (key) do update set section = excluded.section, question_type_id = excluded.question_type_id, number_slot = excluded.number_slot,
+  level = excluded.level, passage_id = excluded.passage_id, stem_ko = excluded.stem_ko, prompt_ko = excluded.prompt_ko, points = excluded.points;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0013-O1', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0013'), 1, '지도 교수에게 추천서를 부탁한다.', true, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0013-O2', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0013'), 2, '학과 사무실에 서류를 낸다.', false, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0013-O3', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0013'), 3, '장학금 신청을 포기한다.', false, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0013-O4', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0013'), 4, '금요일까지 기다린다.', false, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.explanations (key, source_id, authored_by, question_id, option_id, locale, body_md, status)
+values ('QST-L-0013-EXP', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0013'), null, 'uz', 'To‘g‘ri javob ①. Erkak “avval ilmiy rahbardan tavsiyanoma so‘rang” dedi — ayolning birinchi qiladigan ishi shu. Hujjatni topshirish tavsiyanomadan keyin bo‘ladi.', 'draft')
+on conflict (key) do update set body_md = excluded.body_md;
+insert into public.questions (key, source_id, authored_by, section, question_type_id, number_slot, level, passage_id, stem_ko, prompt_ko, points, status)
+values ('QST-L-0014', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 'listening',
+  (select id from public.question_types where code = 'L-09-12' and exam_format_version = 'topik2-pbt-2014'),
+  10, 3, (select id from public.passages where key = 'PSG-L-0014'), '다음 대화를 잘 듣고 여자가 이어서 할 행동으로 가장 알맞은 것을 고르십시오.', null, 2, 'draft')
+on conflict (key) do update set section = excluded.section, question_type_id = excluded.question_type_id, number_slot = excluded.number_slot,
+  level = excluded.level, passage_id = excluded.passage_id, stem_ko = excluded.stem_ko, prompt_ko = excluded.prompt_ko, points = excluded.points;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0014-O1', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0014'), 1, '노트북을 충전한다.', false, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0014-O2', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0014'), 2, '새 노트북을 산다.', false, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0014-O3', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0014'), 3, '서비스 센터에 전화한다.', false, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0014-O4', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0014'), 4, '가까운 서비스 센터를 검색한다.', true, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.explanations (key, source_id, authored_by, question_id, option_id, locale, body_md, status)
+values ('QST-L-0014-EXP', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0014'), null, 'uz', 'To‘g‘ri javob ④. Ayol oxirida “internetdan yaqin markazni qidiraman” dedi. Zaryadlash allaqachon sinab ko‘rilgan; yangi noutbuk yoki qo‘ng‘iroq haqida gap yo‘q.', 'draft')
+on conflict (key) do update set body_md = excluded.body_md;
+insert into public.questions (key, source_id, authored_by, section, question_type_id, number_slot, level, passage_id, stem_ko, prompt_ko, points, status)
+values ('QST-L-0015', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 'listening',
+  (select id from public.question_types where code = 'L-13-16' and exam_format_version = 'topik2-pbt-2014'),
+  14, 4, (select id from public.passages where key = 'PSG-L-0015'), '다음을 듣고 내용과 일치하는 것을 고르십시오.', null, 2, 'draft')
+on conflict (key) do update set section = excluded.section, question_type_id = excluded.question_type_id, number_slot = excluded.number_slot,
+  level = excluded.level, passage_id = excluded.passage_id, stem_ko = excluded.stem_ko, prompt_ko = excluded.prompt_ko, points = excluded.points;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0015-O1', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0015'), 1, '열차는 새솔역에서 운행을 끝낸다.', false, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0015-O2', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0015'), 2, '셔틀버스는 요금을 내야 한다.', false, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0015-O3', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0015'), 3, '열차는 새솔역에서 잠시 멈춘다.', true, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0015-O4', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0015'), 4, '선로 점검은 이미 끝났다.', false, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.explanations (key, source_id, authored_by, question_id, option_id, locale, body_md, status)
+values ('QST-L-0015-EXP', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0015'), null, 'uz', 'To‘g‘ri javob ③. E’londa poyezd Saesol bekatida “taxminan 10 daqiqa to‘xtaydi” deyildi. ① harakat tugamaydi; ② servis avtobusi bepul; ④ tekshiruv hali davom etmoqda.', 'draft')
+on conflict (key) do update set body_md = excluded.body_md;
+insert into public.questions (key, source_id, authored_by, section, question_type_id, number_slot, level, passage_id, stem_ko, prompt_ko, points, status)
+values ('QST-L-0016', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 'listening',
+  (select id from public.question_types where code = 'L-13-16' and exam_format_version = 'topik2-pbt-2014'),
+  15, 4, (select id from public.passages where key = 'PSG-L-0016'), '다음을 듣고 내용과 일치하는 것을 고르십시오.', null, 2, 'draft')
+on conflict (key) do update set section = excluded.section, question_type_id = excluded.question_type_id, number_slot = excluded.number_slot,
+  level = excluded.level, passage_id = excluded.passage_id, stem_ko = excluded.stem_ko, prompt_ko = excluded.prompt_ko, points = excluded.points;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0016-O1', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0016'), 1, '학생은 처음 30분 동안 요금을 내지 않는다.', true, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0016-O2', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0016'), 2, '자전거 요금은 한 시간에 천 원으로 오른다.', false, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0016-O3', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0016'), 3, '이 정책은 이번 달에 시작되었다.', false, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0016-O4', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0016'), 4, '자전거 이용자가 줄어들 것으로 보인다.', false, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.explanations (key, source_id, authored_by, question_id, option_id, locale, body_md, status)
+values ('QST-L-0016-EXP', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0016'), null, 'uz', 'To‘g‘ri javob ①. Talabalar guvohnoma ko‘rsatsa, birinchi 30 daqiqa bepul. ② narx 1000 dan 500 vonga tushadi; ③ siyosat kelasi oydan; ④ foydalanuvchilar ko‘payishi kutilmoqda.', 'draft')
+on conflict (key) do update set body_md = excluded.body_md;
+insert into public.questions (key, source_id, authored_by, section, question_type_id, number_slot, level, passage_id, stem_ko, prompt_ko, points, status)
+values ('QST-L-0017', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 'listening',
+  (select id from public.question_types where code = 'L-13-16' and exam_format_version = 'topik2-pbt-2014'),
+  16, 4, (select id from public.passages where key = 'PSG-L-0017'), '다음을 듣고 내용과 일치하는 것을 고르십시오.', null, 2, 'draft')
+on conflict (key) do update set section = excluded.section, question_type_id = excluded.question_type_id, number_slot = excluded.number_slot,
+  level = excluded.level, passage_id = excluded.passage_id, stem_ko = excluded.stem_ko, prompt_ko = excluded.prompt_ko, points = excluded.points;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0017-O1', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0017'), 1, '카페인은 마시자마자 효과가 나타난다.', false, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0017-O2', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0017'), 2, '카페인의 효과는 모든 사람에게 같다.', false, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0017-O3', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0017'), 3, '카페인의 효과는 보통 한 시간 안에 사라진다.', false, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0017-O4', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0017'), 4, '늦은 저녁에 마신 커피는 잠을 방해할 수 있다.', true, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.explanations (key, source_id, authored_by, question_id, option_id, locale, body_md, status)
+values ('QST-L-0017-EXP', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0017'), null, 'uz', 'To‘g‘ri javob ④. Ma’ruza oxirida kechqurun ichilgan kofe uxlashni qiyinlashtirishi mumkinligi aytildi. ① ta’sir 30 daqiqadan keyin; ② odamga qarab farq qiladi; ③ odatda besh soatdan ko‘p davom etadi.', 'draft')
+on conflict (key) do update set body_md = excluded.body_md;
+insert into public.questions (key, source_id, authored_by, section, question_type_id, number_slot, level, passage_id, stem_ko, prompt_ko, points, status)
+values ('QST-L-0018', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 'listening',
+  (select id from public.question_types where code = 'L-17-20' and exam_format_version = 'topik2-pbt-2014'),
+  18, 4, (select id from public.passages where key = 'PSG-L-0018'), '다음을 듣고 남자의 중심 생각으로 가장 알맞은 것을 고르십시오.', null, 2, 'draft')
+on conflict (key) do update set section = excluded.section, question_type_id = excluded.question_type_id, number_slot = excluded.number_slot,
+  level = excluded.level, passage_id = excluded.passage_id, stem_ko = excluded.stem_ko, prompt_ko = excluded.prompt_ko, points = excluded.points;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0018-O1', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0018'), 1, '아이들에게 스마트폰은 꼭 필요하다.', false, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0018-O2', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0018'), 2, '어린 아이들은 직접 경험하며 배우는 것이 더 중요하다.', true, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0018-O3', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0018'), 3, '스마트폰으로 정보를 빨리 찾는 것이 좋다.', false, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0018-O4', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0018'), 4, '부모가 스마트폰을 더 많이 써야 한다.', false, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.explanations (key, source_id, authored_by, question_id, option_id, locale, body_md, status)
+values ('QST-L-0018-EXP', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0018'), null, 'uz', 'To‘g‘ri javob ②. Erkakning asosiy fikri: yoshlikda harakat qilib, do‘stlar bilan birga o‘rganish muhimroq. ③ — u tan olgan afzallik, lekin asosiy fikr emas; ① bunga zid.', 'draft')
+on conflict (key) do update set body_md = excluded.body_md;
+insert into public.questions (key, source_id, authored_by, section, question_type_id, number_slot, level, passage_id, stem_ko, prompt_ko, points, status)
+values ('QST-L-0019', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 'listening',
+  (select id from public.question_types where code = 'L-17-20' and exam_format_version = 'topik2-pbt-2014'),
+  19, 4, (select id from public.passages where key = 'PSG-L-0019'), '다음을 듣고 남자의 중심 생각으로 가장 알맞은 것을 고르십시오.', null, 2, 'draft')
+on conflict (key) do update set section = excluded.section, question_type_id = excluded.question_type_id, number_slot = excluded.number_slot,
+  level = excluded.level, passage_id = excluded.passage_id, stem_ko = excluded.stem_ko, prompt_ko = excluded.prompt_ko, points = excluded.points;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0019-O1', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0019'), 1, '여행은 가지 않는 것이 좋다.', false, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0019-O2', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0019'), 2, '회장이 장소를 정해야 한다.', false, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0019-O3', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0019'), 3, '투표하기 전에 필요한 정보를 먼저 알려야 한다.', true, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0019-O4', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0019'), 4, '비용이 가장 싼 곳으로 가야 한다.', false, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.explanations (key, source_id, authored_by, question_id, option_id, locale, body_md, status)
+values ('QST-L-0019-EXP', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0019'), null, 'uz', 'To‘g‘ri javob ③. Erkak ovoz berishga qarshi emas, lekin oldin xarajat va vaqt haqidagi ma’lumotni ko‘rsatish kerak deydi. Eng arzon joy yoki rais tanlashi haqida gapirmadi.', 'draft')
+on conflict (key) do update set body_md = excluded.body_md;
+insert into public.questions (key, source_id, authored_by, section, question_type_id, number_slot, level, passage_id, stem_ko, prompt_ko, points, status)
+values ('QST-L-0020', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 'listening',
+  (select id from public.question_types where code = 'L-17-20' and exam_format_version = 'topik2-pbt-2014'),
+  20, 4, (select id from public.passages where key = 'PSG-L-0020'), '다음을 듣고 남자의 중심 생각으로 가장 알맞은 것을 고르십시오.', null, 2, 'draft')
+on conflict (key) do update set section = excluded.section, question_type_id = excluded.question_type_id, number_slot = excluded.number_slot,
+  level = excluded.level, passage_id = excluded.passage_id, stem_ko = excluded.stem_ko, prompt_ko = excluded.prompt_ko, points = excluded.points;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0020-O1', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0020'), 1, '실수를 두려워하지 말고 자주 말해 보는 것이 중요하다.', true, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0020-O2', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0020'), 2, '문법을 완벽하게 공부한 후에 말해야 한다.', false, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0020-O3', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0020'), 3, '외국어는 어릴 때 배워야 한다.', false, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.question_options (key, source_id, authored_by, question_id, label, text_ko, is_correct, status)
+values ('QST-L-0020-O4', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0020'), 4, '외국어 공부에는 좋은 교재가 필요하다.', false, 'draft')
+on conflict (key) do update set label = excluded.label, text_ko = excluded.text_ko, is_correct = excluded.is_correct;
+insert into public.explanations (key, source_id, authored_by, question_id, option_id, locale, body_md, status)
+values ('QST-L-0020-EXP', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', (select id from public.questions where key = 'QST-L-0020'), null, 'uz', 'To‘g‘ri javob ①. Erkakning asosiy fikri: xatodan qo‘rqmay, tez-tez gapirish mahoratni oshiradi. ② ayolning e’tiroziga yaqin, erkak fikriga zid; ③ va ④ haqida gapirilmadi.', 'draft')
+on conflict (key) do update set body_md = excluded.body_md;
 insert into public.rubrics (key, source_id, authored_by, task_no, name, max_points, status)
 values ('RUB-W51-52', (select id from public.sources where key = 'SRC-SABAQ-ORIGINAL'), 'ai', 51, '51–52: gap to‘ldirish', 10, 'draft')
 on conflict (key) do update set task_no = excluded.task_no, name = excluded.name, max_points = excluded.max_points;

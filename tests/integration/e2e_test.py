@@ -315,7 +315,29 @@ async def main():
         await pg.wait_for_selector("text=Manba qo‘shildi", timeout=15000)
         check("Audio: admin yangi yozuv manbasini qo‘shadi", "Native ovoz yozuvi — Test 2" in await pg.locator("main").inner_text())
 
-        check("axe WCAG 2.1 AA: tizimga kirgan holatdagi 15 sahifa holati", not ax, "\n".join(ax))
+        # 15. Qolib ketgan topshiriqlar: reja 2 kun oldin boshlangan bo‘lsa, 1–2-kun topshiriqlarini bajarish mumkin
+        with psycopg.connect(os.environ["PG_DSN"]) as c:
+            c.execute("update public.user_plans set start_date = start_date - 2 where user_id = (select id from auth.users where email = %s) and status = 'active'", (EMAIL,))
+            c.commit()
+            n_over = c.execute("""select count(*) from public.plan_template_tasks t join public.user_plans p on p.template_id = t.template_id
+                                  where p.user_id = (select id from auth.users where email = %s) and p.status = 'active' and t.day < 3
+                                  and not exists (select 1 from public.user_task_completions c where c.user_plan_id = p.id and c.template_task_id = t.id)""", (EMAIL,)).fetchone()[0]
+        await pg.goto(BASE + "/plan", wait_until="networkidle")
+        check("Reja: ‘Qolib ketgan topshiriqlar’ kartasi (1–2-kun)", await pg.get_by_role("heading", name="Qolib ketgan topshiriqlar").count() == 1 and n_over > 0, n_over)
+        btns = pg.get_by_role("button", name=re.compile(r"^1-kun, .*bajarildi deb belgilash$"))
+        n1 = await btns.count()
+        await btns.first.click()
+        await pg.wait_for_load_state("networkidle")
+        await pg.wait_for_timeout(500)
+        n1_after = await pg.get_by_role("button", name=re.compile(r"^1-kun, .*bajarildi deb belgilash$")).count()
+        check("Reja: o‘tgan kun topshirig‘i belgilandi", n1_after == n1 - 2, (n1, n1_after))  # qolib ketganlar + hafta kartasi
+        with psycopg.connect(os.environ["PG_DSN"]) as c:
+            d = c.execute("select completed_on = (now() at time zone 'Asia/Seoul')::date from public.user_task_completions order by created_at desc limit 1").fetchone()[0]
+        check("Reja: bajarilgan sana — bugun (haqiqiy sana)", d is True, d)
+        check("Reja: kelajakdagi kun (5-kun) belgilanmaydi", await pg.get_by_role("button", name=re.compile(r"^5-kun, ")).count() == 0)
+        await axe(pg, "plan-catch-up", ax)
+
+        check("axe WCAG 2.1 AA: tizimga kirgan holatdagi 16 sahifa holati", not ax, "\n".join(ax))
         check("Brauzer konsolida xato yo‘q", not [e for e in errs if not e.startswith("overflow")], errs[:4])
         await b.close()
     ok = sum(r[0] for r in res)
